@@ -1037,7 +1037,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "kalkulator_umkm_2026_v3";
+    const STORAGE_KEY = "kalkulator_umkm_2026_v4";
 
     function defaultState() {
       return {
@@ -1998,8 +1998,7 @@
         lines.push(d.note.trim());
       }
 
-      const text = lines.join("
-");
+      const text = lines.join("\n");
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard
           .writeText(text)
