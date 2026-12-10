@@ -1,0 +1,2096 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KALKULATOR UMKM — Hitung Modal, Harga Jual, Untung Rugi, & Target Tabungan Usaha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #eaf4ee;
+      --bg-surface: #fbfffd;
+      --bg-warm: #e1f3e8;
+      --bg-soft: #d2ecdc;
+      --ink-main: #0f291a;
+      --ink-soft: #2f5740;
+      --ink-muted: #557c66;
+      --brand: #15803d;
+      --brand-deep: #0b4f24;
+      --brand-bright: #16a34a;
+      --brand-glow: rgba(21, 128, 61, 0.18);
+      --sun: #059669;
+      --leaf-soft: #d5f2e0;
+      --leaf-ink: #0b4f24;
+      --alert-soft: #fef2f2;
+      --alert-ink: #b91c1c;
+      --warn-soft: #ecfdf5;
+      --warn-ink: #047857;
+      --line: #c4e0cf;
+      --line-strong: #9cc9ae;
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --shadow-card: 0 10px 28px -12px rgba(11, 79, 36, 0.16), 0 2px 6px rgba(11, 79, 36, 0.05);
+      --shadow-soft: 0 5px 15px -4px rgba(11, 79, 36, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #dcf0e4 0%, var(--bg-canvas) 45%, #d6ece0 100%);
+      color: var(--ink-main);
+      line-height: 1.65;
+      min-height: 100vh;
+      padding: 24px 16px 56px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Header */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, #09421d 0%, #115e2e 52%, #15803d 100%);
+      border: 1px solid #0f5228;
+      border-radius: var(--radius-xl);
+      padding: 28px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 14px 32px -12px rgba(17, 94, 46, 0.35);
+      overflow: hidden;
+      color: #ffffff;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 190px;
+      height: 190px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(167, 243, 208, 0.22) 0%, transparent 70%);
+      top: -50px;
+      right: -45px;
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ecfdf5;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #86efac;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.5rem, 4.5vw, 1.88rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      font-size: 0.93rem;
+      color: #dcfce7;
+      max-width: 52ch;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 22px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .step-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--bg-soft);
+      color: var(--brand-deep);
+      border: 1px solid #bfe0cc;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .mini-note {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .card h2 {
+      font-size: 1.14rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 5px;
+    }
+
+    .helper {
+      font-size: 0.89rem;
+      color: var(--ink-soft);
+      margin-bottom: 14px;
+    }
+
+    /* Business Type Grid */
+    .biz-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 480px) {
+      .biz-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .biz-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      background: var(--bg-canvas);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .biz-btn:hover {
+      border-color: var(--sun);
+      background: var(--bg-warm);
+    }
+
+    .biz-btn.active {
+      background: var(--bg-warm);
+      border-color: var(--brand);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .biz-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--brand-deep);
+      background: var(--bg-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .biz-btn strong {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--ink-main);
+      margin-bottom: 3px;
+    }
+
+    .biz-btn span {
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      line-height: 1.4;
+    }
+
+    /* Menu Utama Tabs */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+
+    @media (min-width: 520px) {
+      .menu-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .menu-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      background: var(--bg-canvas);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .menu-btn:hover {
+      border-color: var(--sun);
+      background: var(--bg-warm);
+    }
+
+    .menu-btn.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #ffffff;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .menu-num {
+      font-size: 0.7rem;
+      font-weight: 800;
+      opacity: 0.75;
+      margin-bottom: 2px;
+    }
+
+    .menu-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    /* Inputs */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 480px) {
+      .grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink-main);
+      margin-bottom: 3px;
+    }
+
+    .field-sub {
+      display: block;
+      font-size: 0.77rem;
+      color: var(--ink-muted);
+      font-weight: 400;
+      margin-bottom: 6px;
+      line-height: 1.4;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .prefix {
+      position: absolute;
+      left: 13px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .suffix {
+      position: absolute;
+      right: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    input[type="number"],
+    input[type="text"],
+    textarea,
+    select {
+      width: 100%;
+      font-family: inherit;
+      color: var(--ink-main);
+      background: var(--bg-canvas);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-md);
+      transition: all 0.18s ease;
+    }
+
+    input[type="number"] {
+      padding: 11px 14px 11px 38px;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    input[type="number"].plain-num {
+      padding: 11px 13px;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    input[type="number"].with-suffix {
+      padding: 11px 34px 11px 13px;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    input[type="text"],
+    select {
+      padding: 11px 13px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    input[type="number"]:focus,
+    input[type="text"]:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      background: var(--bg-surface);
+      border-color: var(--brand);
+      box-shadow: 0 0 0 4px var(--brand-glow);
+    }
+
+    /* Preset Chips */
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .preset-chip {
+      background: var(--bg-canvas);
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-family: inherit;
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset-chip:hover {
+      border-color: var(--brand);
+      color: var(--brand-deep);
+      background: var(--bg-warm);
+    }
+
+    /* Sub-box */
+    .sub-box {
+      background: var(--bg-canvas);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .sub-box-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--ink-main);
+      margin-bottom: 3px;
+    }
+
+    .sub-box-desc {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+
+    /* Item list in Untung Rugi */
+    .add-item-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr 1fr auto;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .add-item-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .add-item-grid .span-2 {
+        grid-column: span 2;
+      }
+    }
+
+    .btn-add {
+      background: var(--brand);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 10px 13px;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-add:hover {
+      background: var(--brand-deep);
+    }
+
+    .mini-list {
+      display: grid;
+      gap: 7px;
+    }
+
+    .mini-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+    }
+
+    .mini-row-title {
+      font-weight: 700;
+      color: var(--ink-main);
+    }
+
+    .mini-row-sub {
+      font-size: 0.77rem;
+      color: var(--ink-muted);
+    }
+
+    .btn-del {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--ink-muted);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-del:hover {
+      border-color: var(--alert-ink);
+      color: var(--alert-ink);
+    }
+
+    /* Result Panel */
+    .result-panel {
+      background: var(--bg-warm);
+      border: 1px solid #c3e2cf;
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      margin-top: 10px;
+    }
+
+    .result-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .result-head h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--brand-deep);
+    }
+
+    .status-pill {
+      flex-shrink: 0;
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--leaf-soft);
+      color: var(--leaf-ink);
+    }
+
+    .status-pill.warn {
+      background: var(--warn-soft);
+      color: var(--warn-ink);
+    }
+
+    .status-pill.loss {
+      background: var(--alert-soft);
+      color: var(--alert-ink);
+    }
+
+    .empty-msg {
+      font-size: 0.89rem;
+      color: var(--ink-soft);
+      padding: 6px 0;
+    }
+
+    .hero-metric {
+      background: linear-gradient(135deg, #0b4f24 0%, #15803d 100%);
+      color: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 16px -6px rgba(17, 94, 46, 0.35);
+    }
+
+    .hero-metric-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #bbf7d0;
+      margin-bottom: 3px;
+    }
+
+    .hero-metric-val {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 5px;
+    }
+
+    .hero-metric-sub {
+      font-size: 0.84rem;
+      color: #ecfdf5;
+      line-height: 1.45;
+    }
+
+    .rows {
+      display: grid;
+      gap: 9px;
+      margin: 10px 0;
+    }
+
+    .data-row {
+      background: var(--bg-surface);
+      border: 1px solid #cfe3d7;
+      border-left: 4px solid var(--brand);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .data-row.highlight {
+      border-left-color: var(--sun);
+      background: #e6f6ec;
+    }
+
+    .data-row.soft-warn {
+      border-left-color: #d97706;
+      background: #fffdf7;
+    }
+
+    .row-title {
+      font-size: 0.87rem;
+      font-weight: 700;
+      color: var(--ink-main);
+    }
+
+    .row-desc {
+      font-size: 0.77rem;
+      color: var(--ink-muted);
+      margin-top: 1px;
+      line-height: 1.38;
+    }
+
+    .row-val {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--ink-main);
+      white-space: nowrap;
+    }
+
+    .explain-box {
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid #d6e9de;
+      border-radius: var(--radius-md);
+      padding: 12px 13px;
+      margin-top: 10px;
+      line-height: 1.55;
+    }
+
+    .explain-box strong {
+      color: var(--ink-main);
+    }
+
+    /* Glossary / 4 Terms Box */
+    .terms-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    @media (min-width: 480px) {
+      .terms-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .term-item {
+      background: var(--bg-canvas);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 12px 13px;
+    }
+
+    .term-item strong {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--brand-deep);
+      margin-bottom: 3px;
+    }
+
+    .term-item span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      line-height: 1.45;
+    }
+
+    /* Notes & Actions */
+    textarea {
+      min-height: 74px;
+      padding: 11px 13px;
+      font-size: 0.89rem;
+      line-height: 1.55;
+      resize: vertical;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 480px) {
+      .btn-row {
+        grid-template-columns: 1fr auto;
+      }
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--brand) 0%, var(--brand-deep) 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      font-family: inherit;
+      font-size: 0.89rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.14s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: var(--bg-canvas);
+      color: var(--ink-soft);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--brand);
+      color: var(--brand-deep);
+    }
+
+    /* Backup Card */
+    .backup-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 440px) {
+      .backup-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .btn-backup {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--bg-warm);
+      color: var(--brand-deep);
+      border: 1.5px solid #b8dec6;
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .btn-backup:hover {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #ffffff;
+    }
+
+    .toast {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--leaf-ink);
+      margin-top: 8px;
+      min-height: 18px;
+    }
+
+    /* Link Box */
+    .link-card {
+      background: var(--bg-warm);
+      border: 1.5px solid #b8dec6;
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-card);
+    }
+
+    @media (min-width: 500px) {
+      .link-card {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .link-info strong {
+      display: block;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--ink-main);
+      margin-bottom: 2px;
+    }
+
+    .link-info span {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      line-height: 1.45;
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--brand) 0%, var(--brand-deep) 100%);
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: var(--radius-md);
+      padding: 11px 16px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 24px;
+      padding: 20px 16px;
+      text-align: center;
+      background: var(--bg-surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      color: var(--ink-soft);
+      font-size: 0.82rem;
+      line-height: 1.65;
+    }
+
+    .copy-line {
+      font-weight: 800;
+      color: var(--ink-main);
+      margin-bottom: 4px;
+    }
+
+    .no-share {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow"><span class="dot"></span>Biar Usaha Tetap Jalan Saat Harga Naik</div>
+      <h1>KALKULATOR UMKM</h1>
+      <p>Tinggal isi angka yang kamu tahu saja. Langsung kelihatan modal asli, harga jual aman, titik balik modal, dan sisa uang bersih—nggak bikin kepala pusing.</p>
+    </header>
+
+    <!-- 1. Pilih Jenis Usaha -->
+    <section class="card">
+      <div class="step-row">
+        <span class="badge">Langkah 1 • Jenis Usaha</span>
+        <span class="mini-note" id="bizModeBadge">Mode: Produk Barang</span>
+      </div>
+      <h2>Usaha kamu jual barang atau jasa?</h2>
+      <p class="helper">Kata-katanya otomatis ikut berubah biar pas sama usahamu.</p>
+
+      <div class="biz-grid" role="group" aria-label="Pilih jenis usaha">
+        <button type="button" class="biz-btn active" data-biz="barang" onclick="setBizType('barang')">
+          <span class="biz-tag">Produk Barang</span>
+          <strong>Bikin Sendiri, Jualan, Reseller</strong>
+          <span>Makanan, minuman, camilan, baju, kerajinan, toko, atau jual lagi barang.</span>
+        </button>
+
+        <button type="button" class="biz-btn" data-biz="jasa" onclick="setBizType('jasa')">
+          <span class="biz-tag">Produk Jasa</span>
+          <strong>Tenaga, Keahlian, Layanan</strong>
+          <span>Servis, desain, edit video, jahit, les, bersih-bersih, atau jasa lainnya.</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. Menu Utama -->
+    <section class="card">
+      <div class="step-row">
+        <span class="badge">Langkah 2 • Pilih Hitungan</span>
+        <span class="mini-note">4 alat dalam 1 halaman</span>
+      </div>
+      <h2>Mau hitung apa dulu?</h2>
+      <p class="helper">Nggak pakai jalur tertentu (misalnya nggak jual di marketplace)? Biarkan saja <strong>Rp0</strong>.</p>
+
+      <div class="menu-grid" role="group" aria-label="Menu utama kalkulator UMKM">
+        <button type="button" class="menu-btn active" data-menu="modal" onclick="setMenu('modal')">
+          <span class="menu-num">MENU 1</span>
+          <span class="menu-title" id="menu1Label">Hitung Modal</span>
+        </button>
+
+        <button type="button" class="menu-btn" data-menu="harga" onclick="setMenu('harga')">
+          <span class="menu-num">MENU 2</span>
+          <span class="menu-title">Hitung Harga Jual</span>
+        </button>
+
+        <button type="button" class="menu-btn" data-menu="untung" onclick="setMenu('untung')">
+          <span class="menu-num">MENU 3</span>
+          <span class="menu-title">Untung Rugi & Uang Kas</span>
+        </button>
+
+        <button type="button" class="menu-btn" data-menu="tabungan" onclick="setMenu('tabungan')">
+          <span class="menu-num">MENU 4</span>
+          <span class="menu-title">Target Tabungan Usaha</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. Form Input & Hasil -->
+    <section class="card">
+      <div class="step-row">
+        <span class="badge" id="activeMenuBadge">Menu 1 • Hitung Modal</span>
+        <span class="mini-note">Tersimpan otomatis</span>
+      </div>
+      <h2 id="calcTitle">Hitung Modal Produksi / Jualan</h2>
+      <p class="helper" id="calcHelper">Isi angka yang kamu tahu saja. Nggak ada? Isi 0 saja.</p>
+
+      <div id="inputArea"></div>
+
+      <div class="result-panel">
+        <div class="result-head">
+          <h3 id="resultHeading">Hasil Hitungan</h3>
+          <span class="status-pill num" id="statusPill">Siap dihitung</span>
+        </div>
+        <div id="resultBody"></div>
+      </div>
+
+      <div style="margin-top:16px;">
+        <label for="calcNote" style="display:block; font-size:0.85rem; font-weight:700; margin-bottom:5px;">
+          Catatan kecil kamu
+        </label>
+        <textarea id="calcNote" placeholder="Contoh: harga bahan lagi naik, coba tes harga baru atau kurangi porsi/kemasan..." oninput="saveNote()"></textarea>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn-primary" onclick="copySummary()">Salin Hasil Hitungan</button>
+        <button type="button" class="btn-ghost" onclick="resetCurrentMenu()">Hapus & Ulangi Menu Ini</button>
+      </div>
+      <div class="toast" id="toastMsg" aria-live="polite"></div>
+    </section>
+
+    <!-- 4. Penjelasan Singkat: HPP, Laba Kotor, Laba Bersih, & Arus Kas -->
+    <section class="card" aria-label="Perbedaan istilah penting">
+      <div class="step-row">
+        <span class="badge">Biar Nggak Ketuker</span>
+        <span class="mini-note">Bahasa sehari-hari</span>
+      </div>
+      <h2>Kenapa untung di hitungan bisa beda sama uang di tangan?</h2>
+      <p class="helper">Waktu harga-harga pada naik, 4 hal ini perlu dibedakan biar modal nggak ikut kepakai tanpa sadar:</p>
+
+      <div class="terms-grid">
+        <div class="term-item">
+          <strong>1. Modal Pokok (HPP)</strong>
+          <span>Uang yang habis langsung buat bikin 1 barang atau ngerjain 1 jasa (bahan, kemasan, atau upah langsung).</span>
+        </div>
+        <div class="term-item">
+          <strong>2. Untung Kotor</strong>
+          <span>Total uang jualan dikurangi modal pokok barang/jasa yang laku—belum dipotong listrik, sewa, komisi, ongkir, atau promo.</span>
+        </div>
+        <div class="term-item">
+          <strong>3. Untung Bersih</strong>
+          <span>Sisa untung beneran setelah uang jualan dipotong modal pokok, biaya harian/bulanan, komisi, ongkir penjual, dan promo.</span>
+        </div>
+        <div class="term-item">
+          <strong>4. Uang Kas (Tunai & Saldo)</strong>
+          <span>Uang beneran yang masuk ke tangan/rekening dikurangi uang yang keluar—termasuk barang belum laku atau jualan yang masih ngutang/tempo.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Backup & Pulihkan Data -->
+    <section class="card" aria-label="Backup dan pulihkan data">
+      <div class="step-row">
+        <span class="badge">Simpan Aman</span>
+        <span class="mini-note">Tanpa akun / server luar</span>
+      </div>
+      <h2>Backup & Pulihkan Data (.json)</h2>
+      <p class="helper">Hitunganmu tersimpan otomatis di browser HP/laptop ini. Simpan file cadangan kalau mau pindah HP atau sebelum bersihin riwayat browser.</p>
+
+      <div class="backup-actions">
+        <button type="button" class="btn-backup" onclick="exportBackup()">&#8595; Backup Data (Simpan File)</button>
+        <button type="button" class="btn-backup" onclick="triggerImport()">&#8593; Pulihkan Data (Buka File)</button>
+      </div>
+      <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;" onchange="importBackup(event)" />
+      <div class="toast" id="backupToast" aria-live="polite"></div>
+    </section>
+
+    <!-- Tautan Produk -->
+    <section class="link-card" aria-label="Tautan alat bantu lainnya">
+      <div class="link-info">
+        <strong>Alat Bantu & Pegangan Lainnya</strong>
+        <span>Lihat alat bantu praktis lainnya dari Dongkrak Digital.</span>
+      </div>
+      <a class="btn-link" href="http://lynk.id/dongkrakdigital/g9qr789y35q9" target="_blank" rel="noopener noreferrer">
+        Buka Tautan &rarr;
+      </a>
+    </section>
+
+    <footer>
+      <div class="copy-line">Hak Cipta 2026 @dongkrakdigital — Kalkulator UMKM</div>
+      <div class="no-share">Khusus dipakai sendiri oleh pembeli. Tidak untuk disebarluaskan atau dibagikan ulang tanpa izin.</div>
+    </footer>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "kalkulator_umkm_2026_v3";
+
+    function defaultState() {
+      return {
+        bizType: "barang",
+        activeMenu: "modal",
+        menus: {
+          modal: {
+            batchQty: "20",
+            wastedUnits: "0",
+            prodDirect: "140000",
+            opsAlloc: "20000",
+            channelFee: "0",
+            shippingSeller: "0",
+            adminTx: "0",
+            kenaikanBahanPct: "10",
+            note: ""
+          },
+          harga: {
+            modalPerUnit: "8000",
+            marginPct: "40",
+            biayaTambahanPerUnit: "0",
+            biayaTetapPeriode: "0",
+            pembulatan: "500",
+            kenaikanBahanPct: "10",
+            note: ""
+          },
+          untung: {
+            items: [
+              { name: "Jualan Utama", qty: 20, price: 12000, costPerUnit: 8000 }
+            ],
+            opsAlloc: "0",
+            komisiSaluran: "0",
+            ongkirPenjual: "0",
+            biayaPromosi: "0",
+            piutangTempo: "0",
+            stokBelumLakuModal: "0",
+            kenaikanBahanPct: "0",
+            note: ""
+          },
+          tabungan: {
+            targetDana: "3000000",
+            setoranRutin: "100000",
+            periode: "minggu",
+            note: ""
+          }
+        }
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        const base = defaultState();
+        base.bizType = parsed.bizType === "jasa" ? "jasa" : "barang";
+        base.activeMenu = ["modal", "harga", "untung", "tabungan"].includes(parsed.activeMenu)
+          ? parsed.activeMenu
+          : "modal";
+        if (parsed.menus) {
+          ["modal", "harga", "untung", "tabungan"].forEach((k) => {
+            if (parsed.menus[k]) {
+              base.menus[k] = { ...base.menus[k], ...parsed.menus[k] };
+            }
+          });
+          if (!Array.isArray(base.menus.untung.items) || base.menus.untung.items.length === 0) {
+            base.menus.untung.items = defaultState().menus.untung.items;
+          }
+        }
+        return base;
+      } catch (_) {
+        return defaultState();
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (_) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function fmt(num) {
+      const n = Math.round(Number(num) || 0);
+      const sign = n < 0 ? "-Rp " : "Rp ";
+      return sign + Math.abs(n).toLocaleString("id-ID");
+    }
+
+    function numVal(v) {
+      const n = Number(v);
+      return Number.isFinite(n) ? Math.max(0, n) : 0;
+    }
+
+    function roundUpStep(amount, step) {
+      const s = Number(step) || 0;
+      if (s <= 0) return Math.round(amount);
+      return Math.ceil(amount / s) * s;
+    }
+
+    function setBizType(type) {
+      state.bizType = type === "jasa" ? "jasa" : "barang";
+      saveState();
+      showToast("");
+      renderAll();
+    }
+
+    function setMenu(menuKey) {
+      if (!["modal", "harga", "untung", "tabungan"].includes(menuKey)) return;
+      state.activeMenu = menuKey;
+      saveState();
+      showToast("");
+      renderAll();
+    }
+
+    function currentMenuData() {
+      return state.menus[state.activeMenu];
+    }
+
+    function saveNote() {
+      const el = document.getElementById("calcNote");
+      if (el) {
+        currentMenuData().note = el.value;
+        saveState();
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toastMsg");
+      if (el) el.textContent = msg;
+    }
+
+    function showBackupToast(msg) {
+      const el = document.getElementById("backupToast");
+      if (el) el.textContent = msg;
+    }
+
+    function resetCurrentMenu() {
+      const k = state.activeMenu;
+      state.menus[k] = defaultState().menus[k];
+      saveState();
+      showToast("Isian di menu ini sudah dikosongkan lagi.");
+      renderAll();
+    }
+
+    function applyPreset(presetId) {
+      if (presetId === "contohUntung20") {
+        state.activeMenu = "untung";
+        state.menus.untung = {
+          ...state.menus.untung,
+          items: [{ name: "Jualan Utama", qty: 20, price: 12000, costPerUnit: 8000 }],
+          opsAlloc: "0",
+          komisiSaluran: "0",
+          ongkirPenjual: "0",
+          biayaPromosi: "0",
+          piutangTempo: "0",
+          stokBelumLakuModal: "0",
+          kenaikanBahanPct: "0"
+        };
+      } else if (presetId === "multiSaluran") {
+        state.activeMenu = "untung";
+        state.menus.untung = {
+          ...state.menus.untung,
+          items: [
+            { name: "Jual Langsung / WA", qty: 12, price: 12000, costPerUnit: 8000 },
+            { name: "Jual di Marketplace", qty: 8, price: 13000, costPerUnit: 8000 }
+          ],
+          opsAlloc: "10000",
+          komisiSaluran: "15000",
+          ongkirPenjual: "5000",
+          biayaPromosi: "5000",
+          piutangTempo: "0",
+          stokBelumLakuModal: "0",
+          kenaikanBahanPct: "0"
+        };
+      } else if (presetId === "kenaikan10") {
+        currentMenuData().kenaikanBahanPct = "10";
+      } else if (presetId === "kenaikan15") {
+        currentMenuData().kenaikanBahanPct = "15";
+      } else if (presetId === "adaTerbuang") {
+        state.activeMenu = "modal";
+        state.menus.modal = {
+          ...state.menus.modal,
+          batchQty: "25",
+          wastedUnits: "2",
+          prodDirect: "175000"
+        };
+      }
+      saveState();
+      renderAll();
+    }
+
+    function onFieldChange() {
+      const d = currentMenuData();
+      Object.keys(d).forEach((key) => {
+        if (key === "note" || key === "items") return;
+        const el = document.getElementById("f_" + key);
+        if (el) d[key] = el.value;
+      });
+      saveState();
+      renderResultOnly();
+    }
+
+    /* ---------------- MENU 1: HITUNG MODAL / BIAYA JASA ---------------- */
+    function renderModalInputs(d) {
+      const isJasa = state.bizType === "jasa";
+      const unitLabel = isJasa ? "Berapa pesanan jasa yang dikerjakan?" : "Berapa barang/bungkus yang dibuat?";
+      const wasteLabel = isJasa ? "Berapa yang harus diulang / mubazir?" : "Berapa yang nggak laku / kebuang?";
+      const prodLabel = isJasa
+        ? "Uang habis buat ngerjain jasa (bahan pendukung, alat, tenaga)"
+        : "Uang habis buat bikin barang (bahan baku, kemasan, upah bikin)";
+
+      return `
+        <div class="preset-row">
+          <button type="button" class="preset-chip" onclick="applyPreset('adaTerbuang')">Contoh: Ada yang kebuang</button>
+          <button type="button" class="preset-chip" onclick="applyPreset('kenaikan10')">Coba bahan naik +10%</button>
+          <button type="button" class="preset-chip" onclick="applyPreset('kenaikan15')">Coba bahan naik +15%</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="f_batchQty">${unitLabel}</label>
+            <span class="field-sub">Jumlah dalam sekali bikin / sekali jalan</span>
+            <input type="number" id="f_batchQty" class="num plain-num" min="1" step="1" value="${d.batchQty}" oninput="onFieldChange()" />
+          </div>
+          <div class="field">
+            <label for="f_wastedUnits">${wasteLabel}</label>
+            <span class="field-sub">Nggak ada? Isi 0 saja</span>
+            <input type="number" id="f_wastedUnits" class="num plain-num" min="0" step="1" value="${d.wastedUnits}" oninput="onFieldChange()" />
+          </div>
+        </div>
+
+        <div class="sub-box">
+          <div class="sub-box-title">Rincian Biaya (Nggak Ada? Isi Rp0)</div>
+          <div class="sub-box-desc">Kalau bayar listrik/sewa/internet per bulan, bagi secukupnya buat hitungan ini aja biar nggak kehitung dua kali.</div>
+
+          <div class="field">
+            <label for="f_prodDirect">${prodLabel}</label>
+            <div class="input-wrap">
+              <span class="prefix">Rp</span>
+              <input type="number" id="f_prodDirect" class="num" min="0" step="1000" value="${d.prodDirect}" oninput="onFieldChange()" />
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:0;">
+            <div class="field" style="margin-bottom:0;">
+              <label for="f_opsAlloc">Biaya tempat & alat (porsinya)</label>
+              <span class="field-sub">Listrik, sewa, gas, atau kuota</span>
+              <div class="input-wrap">
+                <span class="prefix">Rp</span>
+                <input type="number" id="f_opsAlloc" class="num" min="0" step="1000" value="${d.opsAlloc}" oninput="onFieldChange()" />
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="f_channelFee">Potongan jualan / reseller</label>
+              <span class="field-sub">Komisi aplikasi atau jatah reseller</span>
+              <div class="input-wrap">
+                <span class="prefix">Rp</span>
+                <input type="number" id="f_channelFee" class="num" min="0" step="1000" value="${d.channelFee}" oninput="onFieldChange()" />
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top:12px; margin-bottom:0;">
+            <div class="field" style="margin-bottom:0;">
+              <label for="f_shippingSeller">Ongkir yang kamu tanggung</label>
+              <span class="field-sub">Kalau pembeli yang bayar, isi Rp0</span>
+              <div class="input-wrap">
+                <span class="prefix">Rp</span>
+                <input type="number" id="f_shippingSeller" class="num" min="0" step="1000" value="${d.shippingSeller}" oninput="onFieldChange()" />
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="f_adminTx">Biaya admin / transfer</label>
+              <span class="field-sub">Potongan pembayaran atau tarik saldo</span>
+              <div class="input-wrap">
+                <span class="prefix">Rp</span>
+                <input type="number" id="f_adminTx" class="num" min="0" step="1000" value="${d.adminTx}" oninput="onFieldChange()" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sub-box" style="margin-bottom:0;">
+          <div class="sub-box-title">Kalau Harga Bahan Naik, Jadi Berapa?</div>
+          <div class="sub-box-desc">Coba cek berapa tambahan uang yang harus disiapin kalau harga bahan naik.</div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="f_kenaikanBahanPct">Perkiraan bahan naik (%)</label>
+            <div class="input-wrap">
+              <input type="number" id="f_kenaikanBahanPct" class="num with-suffix" min="0" max="300" step="1" value="${d.kenaikanBahanPct}" oninput="onFieldChange()" />
+              <span class="suffix">%</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function computeModal(d) {
+      const isJasa = state.bizType === "jasa";
+      const unitWord = isJasa ? "pesanan" : "barang";
+      const qty = Math.max(1, Math.floor(numVal(d.batchQty) || 1));
+      const waste = Math.min(qty - 1, Math.max(0, Math.floor(numVal(d.wastedUnits))));
+      const sellableQty = Math.max(1, qty - waste);
+
+      const prod = numVal(d.prodDirect);
+      const ops = numVal(d.opsAlloc);
+      const channel = numVal(d.channelFee);
+      const ship = numVal(d.shippingSeller);
+      const admin = numVal(d.adminTx);
+      const hikePct = numVal(d.kenaikanBahanPct);
+
+      const totalModalBatch = prod + ops + channel + ship + admin;
+      const hppPerDibuat = prod / qty;
+      const modalEfektifPerDijual = totalModalBatch / sellableQty;
+
+      const prodBaru = prod * (1 + hikePct / 100);
+      const totalModalBaru = prodBaru + ops + channel + ship + admin;
+      const modalEfektifBaruPerUnit = totalModalBaru / sellableQty;
+
+      return {
+        heading: isJasa ? "Hasil Hitung Biaya Jasa" : "Hasil Hitung Modal",
+        pillText: `${qty} ${unitWord} (${sellableQty} bisa dijual)`,
+        pillClass: waste > 0 ? "warn" : "",
+        heroBox: {
+          label: `Modal Asli Tiap 1 ${isJasa ? "Pesanan" : "Barang"} Siap Jual`,
+          amount: fmt(modalEfektifPerDijual),
+          sub: `Total semua uang keluar ${fmt(totalModalBatch)} buat ${qty} ${unitWord}${waste > 0 ? ` (karena ${waste} ${unitWord} kebuang/nggak laku, tiap ${sellableQty} ${unitWord} yang bisa dijual ikut menanggung jadi ${fmt(modalEfektifPerDijual)})` : ""}.`
+        },
+        rows: [
+          {
+            label: isJasa ? "Biaya langsung ngerjain jasa" : "Modal bikin barang (bahan & kemasan)",
+            desc: `Rata-rata ${fmt(hppPerDibuat)} per ${unitWord} yang dibuat`,
+            val: fmt(prod),
+            hi: false
+          },
+          {
+            label: "Total biaya tambahan & potongan",
+            desc: `Tempat/alat ${fmt(ops)} + potongan jualan ${fmt(channel)} + ongkir ${fmt(ship)} + admin ${fmt(admin)}`,
+            val: fmt(ops + channel + ship + admin),
+            hi: false
+          },
+          {
+            label: `Kalau bahan naik +${hikePct}%, total modal jadi`,
+            desc: `Modal per ${unitWord} siap jual ikut jadi ${fmt(modalEfektifBaruPerUnit)}`,
+            val: fmt(totalModalBaru),
+            hi: true,
+            warn: hikePct > 0
+          }
+        ],
+        explanation: `<strong>Artinya gampang gini:</strong> ${fmt(prod)} itu modal pokok bikinnya, dan ${fmt(totalModalBatch)} itu total uang keluar semuanya. ${waste > 0 ? `Karena ada ${waste} ${unitWord} yang nggak laku/kebuang, biayanya numpang ke ${sellableQty} ${unitWord} yang masih bisa dijual.` : "Semua dihitung bisa dijual."} Kalau bahan naik ${hikePct}%, siapin dana ekstra ${fmt(totalModalBaru - totalModalBatch)} buat bikin jumlah yang sama.`
+      };
+    }
+
+    /* ---------------- MENU 2: HITUNG HARGA JUAL & TITIK BALIK MODAL ---------------- */
+    function renderHargaInputs(d) {
+      const isJasa = state.bizType === "jasa";
+      return `
+        <div class="preset-row">
+          <button type="button" class="preset-chip" onclick="applyPreset('kenaikan10')">Coba bahan naik +10%</button>
+          <button type="button" class="preset-chip" onclick="applyPreset('kenaikan15')">Coba bahan naik +15%</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="f_modalPerUnit">Modal tiap 1 ${isJasa ? "pesanan jasa" : "barang"}</label>
+            <span class="field-sub">Uang yang kepakai buat 1 ${isJasa ? "pesanan" : "barang"}</span>
+            <div class="input-wrap">
+              <span class="prefix">Rp</span>
+              <input type="number" id="f_modalPerUnit" class="num" min="0" step="500" value="${d.modalPerUnit}" oninput="onFieldChange()" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f_biayaTambahanPerUnit">Biaya tambahan tiap 1 ${isJasa ? "pesanan" : "barang"}</label>
+            <span class="field-sub">Potongan aplikasi, ongkir, admin, atau porsi biaya</span>
+            <div class="input-wrap">
+              <span class="prefix">Rp</span>
+              <input type="number" id="f_biayaTambahanPerUnit" class="num" min="0" step="500" value="${d.biayaTambahanPerUnit}" oninput="onFieldChange()" />
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="f_marginPct">Mau ambil untung berapa persen?</label>
+            <span class="field-sub">Persen untung di atas total modal</span>
+            <div class="input-wrap">
+              <input type="number" id="f_marginPct" class="num with-suffix" min="0" max="500" step="5" value="${d.marginPct}" oninput="onFieldChange()" />
+              <span class="suffix">%</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f_pembulatan">Bulatkan harga jual</label>
+            <span class="field-sub">Biar gampang ditulis & gampang ngasih kembalian</span>
+            <select id="f_pembulatan" onchange="onFieldChange()">
+              <option value="0" ${d.pembulatan === "0" ? "selected" : ""}>Biarkan pas</option>
+              <option value="500" ${d.pembulatan === "500" ? "selected" : ""}>Bulatkan ke atas Rp500</option>
+              <option value="1000" ${d.pembulatan === "1000" ? "selected" : ""}>Bulatkan ke atas Rp1.000</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:0;">
+          <div class="field" style="margin-bottom:0;">
+            <label for="f_biayaTetapPeriode">Biaya tetap (sewa/listrik/alat)</label>
+            <span class="field-sub">Opsional, buat ngitung minimal laku biar balik modal</span>
+            <div class="input-wrap">
+              <span class="prefix">Rp</span>
+              <input type="number" id="f_biayaTetapPeriode" class="num" min="0" step="5000" value="${d.biayaTetapPeriode}" oninput="onFieldChange()" />
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom:0;">
+            <label for="f_kenaikanBahanPct">Kalau harga bahan naik (%)</label>
+            <span class="field-sub">Cek harga jual baru kalau bahan ikut naik</span>
+            <div class="input-wrap">
+              <input type="number" id="f_kenaikanBahanPct" class="num with-suffix" min="0" max="300" step="1" value="${d.kenaikanBahanPct}" oninput="onFieldChange()" />
+              <span class="suffix">%</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function computeHarga(d) {
+      const isJasa = state.bizType === "jasa";
+      const unitWord = isJasa ? "pesanan" : "barang";
+      const modalDasar = numVal(d.modalPerUnit);
+      const tambahan = numVal(d.biayaTambahanPerUnit);
+      const marginPct = numVal(d.marginPct);
+      const stepRound = numVal(d.pembulatan);
+      const biayaTetap = numVal(d.biayaTetapPeriode);
+      const hikePct = numVal(d.kenaikanBahanPct);
+
+      const totalBiayaAwal = modalDasar + tambahan;
+      const hargaMentahAwal = totalBiayaAwal * (1 + marginPct / 100);
+      const hargaJualAwal = roundUpStep(hargaMentahAwal, stepRound);
+      const untungAktualAwal = hargaJualAwal - totalBiayaAwal;
+
+      const modalBaru = modalDasar * (1 + hikePct / 100);
+      const totalBiayaBaru = modalBaru + tambahan;
+      const hargaMentahBaru = totalBiayaBaru * (1 + marginPct / 100);
+      const hargaJualBaru = roundUpStep(hargaMentahBaru, stepRound);
+      const selisihHarga = hargaJualBaru - hargaJualAwal;
+
+      const bepUnits = biayaTetap > 0 && untungAktualAwal > 0 ? Math.ceil(biayaTetap / untungAktualAwal) : 0;
+
+      const rows = [
+        {
+          label: `Total modal tiap 1 ${unitWord} sekarang`,
+          desc: `Modal pokok ${fmt(modalDasar)} + biaya tambahan ${fmt(tambahan)}`,
+          val: fmt(totalBiayaAwal),
+          hi: false
+        },
+        {
+          label: `Untung kotor tiap 1 ${unitWord}`,
+          desc: stepRound > 0 ? `Setelah dibulatkan ke atas kelipatan ${fmt(stepRound)}` : `Dari target untung ${marginPct}%`,
+          val: fmt(untungAktualAwal),
+          hi: false
+        },
+        {
+          label: `Kalau bahan naik +${hikePct}%, harga jual jadi`,
+          desc: `Modal baru ${fmt(modalBaru)} (beda ${selisihHarga >= 0 ? "+" : ""}${fmt(selisihHarga)} dari harga sekarang)`,
+          val: fmt(hargaJualBaru),
+          hi: true,
+          warn: hikePct > 0
+        }
+      ];
+
+      if (biayaTetap > 0) {
+        rows.push({
+          label: "Minimal harus laku biar balik modal",
+          desc: untungAktualAwal > 0
+            ? `Buat nutup biaya tetap ${fmt(biayaTetap)} dengan untung ${fmt(untungAktualAwal)}/${unitWord}`
+            : "Harga jual belum lebih tinggi dari modal per unit",
+          val: untungAktualAwal > 0 ? `${bepUnits} ${unitWord}` : "Belum balik modal",
+          hi: false
+        });
+      }
+
+      return {
+        heading: "Saran Harga Jual & Balik Modal",
+        pillText: `Untung ${marginPct}%`,
+        pillClass: hikePct > 0 ? "warn" : "",
+        heroBox: {
+          label: `Saran Harga Jual Tiap 1 ${isJasa ? "Pesanan" : "Barang"}`,
+          amount: fmt(hargaJualAwal),
+          sub: `Dari modal ${fmt(totalBiayaAwal)} + untung ${fmt(untungAktualAwal)} tiap ${unitWord}. Jangan jual di bawah ${fmt(totalBiayaAwal)} biar nggak nombok.`
+        },
+        rows,
+        explanation: `<strong>Artinya gampang gini:</strong> Kalau harga bahan naik ${hikePct}% tapi harga jual ditahan, untungmu kesedot ${fmt(modalBaru - modalDasar)} tiap ${unitWord}. ${bepUnits > 0 ? `Kamu juga perlu laku minimal <strong>${bepUnits} ${unitWord}</strong> buat nutup biaya tetap ${fmt(biayaTetap)}.` : ""}`
+      };
+    }
+
+    /* ---------------- MENU 3: UNTUNG RUGI & UANG KAS ---------------- */
+    function addSaleItem() {
+      const d = state.menus.untung;
+      const nameEl = document.getElementById("newSaleName");
+      const qtyEl = document.getElementById("newSaleQty");
+      const priceEl = document.getElementById("newSalePrice");
+      const costEl = document.getElementById("newSaleCost");
+
+      const name = (nameEl ? nameEl.value : "").trim() || "Jualan Lain";
+      const qty = Math.max(1, Math.floor(numVal(qtyEl ? qtyEl.value : 0)));
+      const price = numVal(priceEl ? priceEl.value : 0);
+      const costPerUnit = numVal(costEl ? costEl.value : 0);
+
+      if (price <= 0) {
+        showToast("Isi dulu harga jualnya sebelum ditambah.");
+        return;
+      }
+
+      d.items.push({ name, qty, price, costPerUnit });
+      saveState();
+      showToast("");
+      renderAll();
+    }
+
+    function removeSaleItem(idx) {
+      const d = state.menus.untung;
+      if (d.items.length <= 1) {
+        showToast("Sisakan minimal 1 baris jualan ya.");
+        return;
+      }
+      d.items.splice(idx, 1);
+      saveState();
+      renderAll();
+    }
+
+    function renderUntungInputs(d) {
+      const isJasa = state.bizType === "jasa";
+      const listHtml = d.items
+        .map(
+          (it, idx) => `
+          <div class="mini-row">
+            <div>
+              <div class="mini-row-title">${escapeHtml(it.name)} (${it.qty} × ${fmt(it.price)})</div>
+              <div class="mini-row-sub num">Uang jualan: ${fmt(it.qty * it.price)} • Modal pokok: ${fmt(it.qty * it.costPerUnit)} (${fmt(it.costPerUnit)}/${isJasa ? "jasa" : "unit"})</div>
+            </div>
+            <button type="button" class="btn-del" onclick="removeSaleItem(${idx})">Hapus</button>
+          </div>
+        `
+        )
+        .join("");
+
+      return `
+        <div class="preset-row">
+          <button type="button" class="preset-chip" onclick="applyPreset('contohUntung20')">Contoh: 20 bungkus @Rp12rb</button>
+          <button type="button" class="preset-chip" onclick="applyPreset('multiSaluran')">Contoh: WA + Marketplace</button>
+          <button type="button" class="preset-chip" onclick="applyPreset('kenaikan10')">Coba modal naik +10%</button>
+        </div>
+
+        <div class="sub-box">
+          <div class="sub-box-title">Catatan Jualan (Bisa Lebih dari 1 Barang / Tempat Jualan)</div>
+          <div class="sub-box-desc">Boleh tambah beberapa barang atau pisahin jualan lewat WA dan marketplace biar ketahuan totalnya.</div>
+
+          <div class="add-item-grid">
+            <input type="text" id="newSaleName" class="span-2" placeholder="Nama barang / tempat jualan" />
+            <input type="number" id="newSaleQty" class="num plain-num" min="1" step="1" placeholder="Laku" />
+            <div class="input-wrap">
+              <span class="prefix">Rp</span>
+              <input type="number" id="newSalePrice" class="num" min="0" step="500" placeholder="Harga jual" />
+            </div>
+            <div class="input-wrap">
+              <span class="prefix">Rp</span>
+              <input type="number" id="newSaleCost" class="num" min="0" step="500" placeholder="Modal/unit" />
+            </div>
+            <button type="button" class="btn-add span-2" onclick="addSaleItem()">+ Tambah Baris</button>
+          </div>
+
+          <div class="mini-list">${listHtml}</div>
+        </div>
+
+        <div class="sub-box">
+          <div class="sub-box-title">Potongan & Biaya Lain (Nggak Ada? Isi Rp0)</div>
+          <div class="sub-box-desc">Ini yang sering bikin untung kelihatan lumayan di awal, tapi pas dihitung akhir tinggal sedikit.</div>
+
+          <div class="grid-2">
+            <div class="field" style="margin-bottom:0;">
+              <label for="f_komisiSaluran">Potongan aplikasi / reseller</label>
+              <div class="input-wrap">
+                <span class="prefix">Rp</span>
+                <input type="number" id="f_komisiSaluran" class="num" min="0" step="1000" value="${d.komisiSaluran}" oninput="onFieldChange()" />
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="f_ongkirPenjual">Ongkir yang kamu bayar</label>
+              <div class="input-wrap">
+                <span class="prefix">Rp</span>
+                <input type="number" id="f_ongkirPenjual" class="num" min="0" step="1000" value="${d.ongkirPenjual}" oninput="onFieldChange()" />
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top:12px; margin-bottom:0;">
+            <div class="field" style="margin-bottom:0;">
+              <label for="f_biayaPromosi">Biaya promo / iklan / admin</label>
+              <div class="input-wrap">
+                <span class="prefix">Rp</span>
+                <input type="number" id="f_biayaPromosi" class="num" min="0" step="1000" value="${d.biayaPromosi}" oninput="onFieldChange()" />
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="f_opsAlloc">Porsi biaya tempat / alat</label>
+              <div class="input-wrap">
+                <span class="prefix">Rp</span>
+                <input type="number" id="f_opsAlloc" class="num" min="0" step="1000" value="${d.opsAlloc}" oninput="onFieldChange()" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sub-box" style="margin-bottom:0;">
+          <div class="sub-box-title">Cek Uang Tunai di Tangan & Simulasi Modal Naik</div>
+          <div class="sub-box-desc">Biar jelas kenapa untung di hitungan bisa beda sama uang tunai yang lagi dipegang.</div>
+
+          <div class="grid-2" style="margin-bottom:10px;">
+            <div class="field" style="margin-bottom:0;">
+              <label for="f_piutangTempo">Jualan yang masih ngutang / tempo</label>
+              <span class="field-sub">Sudah laku tapi uangnya belum masuk</span>
+              <div class="input-wrap">
+                <span class="prefix">Rp</span>
+                <input type="number" id="f_piutangTempo" class="num" min="0" step="1000" value="${d.piutangTempo}" oninput="onFieldChange()" />
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="f_stokBelumLakuModal">Modal stok yang belum laku</label>
+              <span class="field-sub">Uang sudah keluar beli stok tapi belum terjual</span>
+              <div class="input-wrap">
+                <span class="prefix">Rp</span>
+                <input type="number" id="f_stokBelumLakuModal" class="num" min="0" step="1000" value="${d.stokBelumLakuModal}" oninput="onFieldChange()" />
+              </div>
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom:0;">
+            <label for="f_kenaikanBahanPct">Kalau modal barang naik (%)</label>
+            <div class="input-wrap">
+              <input type="number" id="f_kenaikanBahanPct" class="num with-suffix" min="0" max="300" step="1" value="${d.kenaikanBahanPct}" oninput="onFieldChange()" />
+              <span class="suffix">%</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function computeUntung(d) {
+      const items = Array.isArray(d.items) ? d.items : [];
+      const hikePct = numVal(d.kenaikanBahanPct);
+
+      let omzet = 0;
+      let modalAwal = 0;
+      let totalQty = 0;
+      items.forEach((it) => {
+        const q = numVal(it.qty);
+        omzet += q * numVal(it.price);
+        modalAwal += q * numVal(it.costPerUnit);
+        totalQty += q;
+      });
+
+      const komisi = numVal(d.komisiSaluran);
+      const ongkir = numVal(d.ongkirPenjual);
+      const promo = numVal(d.biayaPromosi);
+      const ops = numVal(d.opsAlloc);
+      const piutang = numVal(d.piutangTempo);
+      const stokMengendap = numVal(d.stokBelumLakuModal);
+
+      const modalSimulasi = modalAwal * (1 + hikePct / 100);
+      const labaKotorOperasional = omzet - modalSimulasi;
+      const totalBiayaLain = komisi + ongkir + promo + ops;
+      const labaBersih = labaKotorOperasional - totalBiayaLain;
+
+      const arusKasNyata = (omzet - piutang) - (modalSimulasi + totalBiayaLain + stokMengendap);
+
+      const isLoss = labaBersih < 0;
+      const statusLabel = omzet === 0 ? "Isi dulu jualannya" : (labaBersih > 0 ? "Untung Bersih" : (labaBersih === 0 ? "Balik Modal" : "Rugi Bersih"));
+
+      return {
+        heading: "Hasil Untung Rugi & Uang Kas",
+        pillText: statusLabel,
+        pillClass: isLoss ? "loss" : (totalBiayaLain === 0 && omzet > 0 ? "warn" : ""),
+        heroBox: {
+          label: "Untung Bersih (Setelah Semua Biaya Kepotong)",
+          amount: fmt(labaBersih),
+          sub: totalBiayaLain > 0
+            ? `Uang jualan ${fmt(omzet)} − modal ${fmt(modalSimulasi)} − biaya lain ${fmt(totalBiayaLain)}.`
+            : `Uang jualan ${fmt(omzet)} − modal ${fmt(modalSimulasi)} = untung kotor ${fmt(labaKotorOperasional)} (belum ada biaya lain yang diisikan).`
+        },
+        rows: [
+          {
+            label: `Total uang jualan (${totalQty} laku)`,
+            desc: `Dari ${items.length} baris catatan jualan`,
+            val: fmt(omzet),
+            hi: false
+          },
+          {
+            label: hikePct > 0 ? `Modal barang laku (simulasi +${hikePct}%)` : "Modal barang/jasa yang laku",
+            desc: hikePct > 0 ? `Dari modal awal ${fmt(modalAwal)}` : "Modal pokok yang sudah terjual",
+            val: fmt(modalSimulasi),
+            hi: false
+          },
+          {
+            label: "Untung kotor",
+            desc: "Uang jualan dikurangi modal pokok (sebelum biaya lain)",
+            val: fmt(labaKotorOperasional),
+            hi: true
+          },
+          {
+            label: "Total potongan & biaya lain",
+            desc: `Potongan ${fmt(komisi)} + ongkir ${fmt(ongkir)} + promo/admin ${fmt(promo)} + tempat/alat ${fmt(ops)}`,
+            val: fmt(totalBiayaLain),
+            hi: false,
+            warn: totalBiayaLain > 0
+          },
+          {
+            label: "Perkiraan uang tunai bersih di tangan",
+            desc: (piutang > 0 || stokMengendap > 0)
+              ? `Setelah dipotong yang masih ngutang ${fmt(piutang)} & stok belum laku ${fmt(stokMengendap)}`
+              : "Sama kayak untung bersih karena belum ada ngutang/stok nyangkut",
+            val: fmt(arusKasNyata),
+            hi: true,
+            warn: arusKasNyata < 0
+          }
+        ],
+        explanation: totalBiayaLain > 0
+          ? `<strong>Artinya gampang gini:</strong> Untung kotornya ${fmt(labaKotorOperasional)}, terus dipotong biaya lain ${fmt(totalBiayaLain)} jadi <strong>untung bersih ${fmt(labaBersih)}</strong>. ${arusKasNyata !== labaBersih ? `Cuma uang tunai yang beneran masuk/tersisa sekarang <strong>${fmt(arusKasNyata)}</strong> karena masih ada yang ngutang (${fmt(piutang)}) atau modal nyangkut di stok (${fmt(stokMengendap)}).` : ""}`
+          : `<strong>Artinya gampang gini:</strong> Uang jualan ${fmt(omzet)} dikurangi modal ${fmt(modalSimulasi)} ketemunya untung kotor ${fmt(labaKotorOperasional)}. Angka ini masih bisa berkurang kalau ada potongan aplikasi, ongkir yang kamu bayar, atau biaya promo yang belum dimasukkan.`
+      };
+    }
+
+    /* ---------------- MENU 4: TARGET TABUNGAN USAHA ---------------- */
+    function renderTabunganInputs(d) {
+      return `
+        <div class="grid-2">
+          <div class="field">
+            <label for="f_targetDana">Mau ngumpulin uang berapa?</label>
+            <span class="field-sub">Misal: beli alat, tambah stok, atau jaga-jaga usaha</span>
+            <div class="input-wrap">
+              <span class="prefix">Rp</span>
+              <input type="number" id="f_targetDana" class="num" min="0" step="50000" value="${d.targetDana}" oninput="onFieldChange()" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f_setoranRutin">Sanggup nyisihin berapa?</label>
+            <span class="field-sub">Ambil dari untung bersih biar modal muter tetap aman</span>
+            <div class="input-wrap">
+              <span class="prefix">Rp</span>
+              <input type="number" id="f_setoranRutin" class="num" min="0" step="10000" value="${d.setoranRutin}" oninput="onFieldChange()" />
+            </div>
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom:0;">
+          <label for="f_periode">Nyisihinnya tiap kapan?</label>
+          <select id="f_periode" onchange="onFieldChange()">
+            <option value="hari" ${d.periode === "hari" ? "selected" : ""}>Tiap Hari</option>
+            <option value="minggu" ${d.periode === "minggu" ? "selected" : ""}>Tiap Minggu</option>
+            <option value="bulan" ${d.periode === "bulan" ? "selected" : ""}>Tiap Bulan</option>
+          </select>
+        </div>
+      `;
+    }
+
+    function computeTabungan(d) {
+      const target = numVal(d.targetDana);
+      const setor = numVal(d.setoranRutin);
+      const periode = d.periode || "minggu";
+      const labelPeriode = periode === "hari" ? "hari" : (periode === "bulan" ? "bulan" : "minggu");
+
+      if (target <= 0 || setor <= 0) {
+        return {
+          heading: "Perkiraan Waktu Tercapai",
+          pillText: "Isi target & setoran",
+          pillClass: "",
+          empty: "Isi target uang yang mau dikumpulin dan kemampuan nyisihinnya biar kelihatan kira-kira butuh berapa lama."
+        };
+      }
+
+      const jumlahPeriode = Math.ceil(target / setor);
+      const perkiraan4Periode = setor * 4;
+
+      return {
+        heading: "Perkiraan Waktu Tercapai",
+        pillText: `${jumlahPeriode} ${labelPeriode}`,
+        pillClass: "",
+        heroBox: {
+          label: `Kira-Kira Tercapai dalam ${jumlahPeriode} ${labelPeriode}`,
+          amount: `${jumlahPeriode} ${labelPeriode}`,
+          sub: `Kalau nyisihin ${fmt(setor)} tiap ${labelPeriode}, target ${fmt(target)} bisa kekumpul sekitar ${jumlahPeriode} ${labelPeriode}.`
+        },
+        rows: [
+          {
+            label: "Target dana usaha",
+            desc: "Jumlah uang yang mau dikumpulin",
+            val: fmt(target),
+            hi: false
+          },
+          {
+            label: `Sisihan rutin tiap ${labelPeriode}`,
+            desc: "Pilih angka yang enteng dan konsisten",
+            val: fmt(setor),
+            hi: true
+          },
+          {
+            label: `Setelah 4 ${labelPeriode} terkumpul`,
+            desc: "Gambaran awal kalau jalan terus",
+            val: fmt(perkiraan4Periode),
+            hi: false
+          }
+        ],
+        explanation: `<strong>Artinya gampang gini:</strong> Waktu harga-harga naik turun, punya uang cadangan usaha dari nyisihin kecil-kecil bikin napas usaha lebih panjang.`
+      };
+    }
+
+    function getActiveConfig() {
+      const isJasa = state.bizType === "jasa";
+      const m = state.activeMenu;
+
+      if (m === "modal") {
+        return {
+          badge: isJasa ? "Menu 1 • Hitung Biaya Jasa" : "Menu 1 • Hitung Modal",
+          title: isJasa ? "Hitung Biaya Jasa" : "Hitung Modal Jualan",
+          helper: "Isi angka yang kamu tahu saja. Nggak ada? Isi 0 saja.",
+          renderInputs: renderModalInputs,
+          compute: computeModal
+        };
+      }
+      if (m === "harga") {
+        return {
+          badge: "Menu 2 • Hitung Harga Jual",
+          title: "Hitung Harga Jual & Balik Modal",
+          helper: "Biar tahu harga jual yang aman saat bahan naik dan minimal harus laku berapa.",
+          renderInputs: renderHargaInputs,
+          compute: computeHarga
+        };
+      }
+      if (m === "untung") {
+        return {
+          badge: "Menu 3 • Untung Rugi & Uang Kas",
+          title: "Untung Rugi & Uang Kas",
+          helper: "Lihat untung kotor, untung bersih, dan perkiraan uang tunai di tangan.",
+          renderInputs: renderUntungInputs,
+          compute: computeUntung
+        };
+      }
+      return {
+        badge: "Menu 4 • Target Tabungan Usaha",
+        title: "Target Tabungan Usaha",
+        helper: "Hitung kira-kira butuh berapa lama ngumpulin dana usaha.",
+        renderInputs: renderTabunganInputs,
+        compute: computeTabungan
+      };
+    }
+
+    function renderResultOnly() {
+      const cfg = getActiveConfig();
+      const d = currentMenuData();
+      const out = cfg.compute(d);
+
+      document.getElementById("resultHeading").textContent = out.heading;
+      const pill = document.getElementById("statusPill");
+      pill.textContent = out.pillText;
+      pill.className = "status-pill num" + (out.pillClass ? " " + out.pillClass : "");
+
+      const body = document.getElementById("resultBody");
+      if (out.empty) {
+        body.innerHTML = `<p class="empty-msg">${out.empty}</p>`;
+        return;
+      }
+
+      const heroHtml = out.heroBox
+        ? `
+          <div class="hero-metric">
+            <div class="hero-metric-label">${out.heroBox.label}</div>
+            <div class="hero-metric-val num">${out.heroBox.amount}</div>
+            <div class="hero-metric-sub">${out.heroBox.sub}</div>
+          </div>
+        `
+        : "";
+
+      const rowsHtml = (out.rows || [])
+        .map(
+          (r) => `
+          <div class="data-row ${r.hi ? "highlight" : ""} ${r.warn ? "soft-warn" : ""}">
+            <div>
+              <div class="row-title">${r.label}</div>
+              <div class="row-desc">${r.desc}</div>
+            </div>
+            <div class="row-val num">${r.val}</div>
+          </div>
+        `
+        )
+        .join("");
+
+      const expHtml = out.explanation ? `<div class="explain-box">${out.explanation}</div>` : "";
+      body.innerHTML = `${heroHtml}<div class="rows">${rowsHtml}</div>${expHtml}`;
+    }
+
+    function renderAll() {
+      const isJasa = state.bizType === "jasa";
+      document.querySelectorAll(".biz-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.biz === state.bizType);
+      });
+      document.querySelectorAll(".menu-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.menu === state.activeMenu);
+      });
+
+      document.getElementById("bizModeBadge").textContent = isJasa ? "Mode: Produk Jasa" : "Mode: Produk Barang";
+      document.getElementById("menu1Label").textContent = isJasa ? "Hitung Biaya Jasa" : "Hitung Modal";
+
+      const cfg = getActiveConfig();
+      const d = currentMenuData();
+
+      document.getElementById("activeMenuBadge").textContent = cfg.badge;
+      document.getElementById("calcTitle").textContent = cfg.title;
+      document.getElementById("calcHelper").textContent = cfg.helper;
+      document.getElementById("inputArea").innerHTML = cfg.renderInputs(d);
+      document.getElementById("calcNote").value = d.note || "";
+
+      renderResultOnly();
+    }
+
+    function copySummary() {
+      const cfg = getActiveConfig();
+      const d = currentMenuData();
+      const out = cfg.compute(d);
+
+      const lines = [
+        "KALKULATOR UMKM (@dongkrakdigital)",
+        "Jenis Usaha: " + (state.bizType === "jasa" ? "Produk Jasa" : "Produk Barang"),
+        "Bagian: " + cfg.title,
+        "Hasil: " + out.pillText
+      ];
+
+      if (out.heroBox) {
+        lines.push(`${out.heroBox.label}: ${out.heroBox.amount}`);
+      }
+
+      if (out.rows) {
+        lines.push("--- Rincian ---");
+        out.rows.forEach((r) => {
+          lines.push(`• ${r.label}: ${r.val}`);
+        });
+      }
+
+      if (d.note && d.note.trim()) {
+        lines.push("--- Catatan ---");
+        lines.push(d.note.trim());
+      }
+
+      const text = lines.join("
+");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard
+          .writeText(text)
+          .then(() => showToast("Hasilnya sudah disalin. Tinggal tempel ke WA atau catatan."))
+          .catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Hasilnya sudah disalin.");
+      } catch (_) {
+        showToast("Belum bisa nyalin otomatis, coba salin manual ya.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function exportBackup() {
+      try {
+        const payload = {
+          app: "KALKULATOR UMKM (@dongkrakdigital)",
+          exportedAt: new Date().toISOString(),
+          data: state
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        const today = new Date().toISOString().slice(0, 10);
+        a.href = url;
+        a.download = `backup-kalkulator-umkm-${today}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showBackupToast("File cadangan (.json) sudah tersimpan.");
+      } catch (_) {
+        showBackupToast("Belum bisa nyimpan file cadangan, coba lagi ya.");
+      }
+    }
+
+    function triggerImport() {
+      const inp = document.getElementById("importFileInput");
+      if (inp) {
+        inp.value = "";
+        inp.click();
+      }
+    }
+
+    function importBackup(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const imported = parsed && parsed.data ? parsed.data : parsed;
+          if (!imported || !imported.menus) {
+            showBackupToast("File ini bukan file cadangan Kalkulator UMKM.");
+            return;
+          }
+          const base = defaultState();
+          base.bizType = imported.bizType === "jasa" ? "jasa" : "barang";
+          base.activeMenu = ["modal", "harga", "untung", "tabungan"].includes(imported.activeMenu)
+            ? imported.activeMenu
+            : "modal";
+          ["modal", "harga", "untung", "tabungan"].forEach((k) => {
+            if (imported.menus[k]) {
+              base.menus[k] = { ...base.menus[k], ...imported.menus[k] };
+            }
+          });
+          state = base;
+          saveState();
+          renderAll();
+          showBackupToast("Data lama sudah balik lagi dari file cadangan.");
+        } catch (_) {
+          showBackupToast("Filenya rusak atau formatnya nggak cocok.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
