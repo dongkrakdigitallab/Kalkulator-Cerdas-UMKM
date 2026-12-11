@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KALKULATOR UMKM — Hitung Modal, Harga Jual, Untung Rugi, & Target Tabungan Usaha</title>
+  <title>KALKULATOR CERDAS UMKM v1.1 — Modal, Harga Jual, Untung Rugi, & Target Tabungan</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -635,10 +635,17 @@
       color: var(--ink-main);
     }
 
+    .row-acc-note {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--brand-deep);
+      margin-top: 1px;
+    }
+
     .row-desc {
       font-size: 0.77rem;
       color: var(--ink-muted);
-      margin-top: 1px;
+      margin-top: 2px;
       line-height: 1.38;
     }
 
@@ -664,7 +671,7 @@
       color: var(--ink-main);
     }
 
-    /* Glossary / 4 Terms Box */
+    /* Glossary / Terms Box */
     .terms-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -689,10 +696,18 @@
       font-size: 0.88rem;
       font-weight: 800;
       color: var(--brand-deep);
-      margin-bottom: 3px;
+      margin-bottom: 1px;
     }
 
-    .term-item span {
+    .term-acc {
+      display: block;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .term-item span.term-desc {
       display: block;
       font-size: 0.8rem;
       color: var(--ink-soft);
@@ -879,9 +894,9 @@
 <body>
   <div class="wrap">
     <header class="hero">
-      <div class="eyebrow"><span class="dot"></span>Biar Usaha Tetap Jalan Saat Harga Naik</div>
+      <div class="eyebrow"><span class="dot"></span>Versi 1.1 • Hitung Lebih Pas Saat Harga Naik</div>
       <h1>KALKULATOR CERDAS UMKM</h1>
-      <p>Tinggal isi angka yang kamu tahu saja. Langsung kelihatan modal asli, harga jual aman, titik balik modal, dan sisa uang bersih—nggak bikin kepala pusing.</p>
+      <p>Isi angka yang kamu tahu saja. Modal produksi, harga jual, keuntungan usaha, estimasi arus kas, dan target tabungan langsung kelihatan tanpa bikin pusing.</p>
     </header>
 
     <!-- 1. Pilih Jenis Usaha -->
@@ -891,19 +906,19 @@
         <span class="mini-note" id="bizModeBadge">Mode: Produk Barang</span>
       </div>
       <h2>Usaha kamu jual barang atau jasa?</h2>
-      <p class="helper">Kata-katanya otomatis ikut berubah biar pas sama usahamu.</p>
+      <p class="helper">Komponen biaya dan istilahnya otomatis menyesuaikan jenis usahamu.</p>
 
       <div class="biz-grid" role="group" aria-label="Pilih jenis usaha">
         <button type="button" class="biz-btn active" data-biz="barang" onclick="setBizType('barang')">
           <span class="biz-tag">Produk Barang</span>
           <strong>Bikin Sendiri, Jualan, Reseller</strong>
-          <span>Makanan, Minuman, Camilan, Baju, Kerajinan, Toko, atau Jual lagi barang.</span>
+          <span>Makanan rumahan, minuman, camilan, toko, atau jualan ulang barang.</span>
         </button>
 
         <button type="button" class="biz-btn" data-biz="jasa" onclick="setBizType('jasa')">
           <span class="biz-tag">Produk Jasa</span>
           <strong>Tenaga, Keahlian, Layanan</strong>
-          <span>Servis, Desain, Edit Video, Jahit, Les, Bersih-bersih, atau Jasa lainnya.</span>
+          <span>Laundry, servis, desain, edit video, jahit, les, atau layanan lainnya.</span>
         </button>
       </div>
     </section>
@@ -912,15 +927,15 @@
     <section class="card">
       <div class="step-row">
         <span class="badge">Langkah 2 • Pilih Hitungan</span>
-        <span class="mini-note">4 alat dalam 1 halaman</span>
+        <span class="mini-note">4 menu utama</span>
       </div>
       <h2>Mau hitung apa dulu?</h2>
-      <p class="helper">Nggak pakai jalur tertentu (misalnya nggak jual di marketplace)? Biarkan saja <strong>Rp0</strong>.</p>
+      <p class="helper">Nggak pakai jalur tertentu (misalnya tanpa marketplace)? Biarkan saja <strong>Rp0</strong>.</p>
 
       <div class="menu-grid" role="group" aria-label="Menu utama kalkulator UMKM">
         <button type="button" class="menu-btn active" data-menu="modal" onclick="setMenu('modal')">
           <span class="menu-num">MENU 1</span>
-          <span class="menu-title" id="menu1Label">Hitung Modal</span>
+          <span class="menu-title" id="menu1Label">Hitung Modal Jualan</span>
         </button>
 
         <button type="button" class="menu-btn" data-menu="harga" onclick="setMenu('harga')">
@@ -930,12 +945,12 @@
 
         <button type="button" class="menu-btn" data-menu="untung" onclick="setMenu('untung')">
           <span class="menu-num">MENU 3</span>
-          <span class="menu-title">Untung Rugi & Uang Kas</span>
+          <span class="menu-title">Untung Rugi</span>
         </button>
 
         <button type="button" class="menu-btn" data-menu="tabungan" onclick="setMenu('tabungan')">
           <span class="menu-num">MENU 4</span>
-          <span class="menu-title">Target Tabungan Usaha</span>
+          <span class="menu-title">Target Tabungan</span>
         </button>
       </div>
     </section>
@@ -943,10 +958,10 @@
     <!-- 3. Form Input & Hasil -->
     <section class="card">
       <div class="step-row">
-        <span class="badge" id="activeMenuBadge">Menu 1 • Hitung Modal</span>
+        <span class="badge" id="activeMenuBadge">Menu 1 • Hitung Modal Jualan</span>
         <span class="mini-note">Tersimpan otomatis</span>
       </div>
-      <h2 id="calcTitle">Hitung Modal Produksi / Jualan</h2>
+      <h2 id="calcTitle">Hitung Modal Jualan</h2>
       <p class="helper" id="calcHelper">Isi angka yang kamu tahu saja. Nggak ada? Isi 0 saja.</p>
 
       <div id="inputArea"></div>
@@ -963,7 +978,7 @@
         <label for="calcNote" style="display:block; font-size:0.85rem; font-weight:700; margin-bottom:5px;">
           Catatan kecil kamu
         </label>
-        <textarea id="calcNote" placeholder="Contoh: harga bahan lagi naik, coba tes harga baru atau kurangi porsi/kemasan..." oninput="saveNote()"></textarea>
+        <textarea id="calcNote" placeholder="Contoh: harga bahan baku naik, coba atur harga jual atau cek ulang biaya saluran..." oninput="saveNote()"></textarea>
       </div>
 
       <div class="btn-row">
@@ -973,31 +988,45 @@
       <div class="toast" id="toastMsg" aria-live="polite"></div>
     </section>
 
-    <!-- 4. Penjelasan Singkat: HPP, Laba Kotor, Laba Bersih, & Arus Kas -->
-    <section class="card" aria-label="Perbedaan istilah penting">
+    <!-- 4. Penjelasan Singkat Istilah & Pendamping Akuntansi -->
+    <section class="card" aria-label="Penjelasan istilah sederhana dan keterangan akuntansi">
       <div class="step-row">
         <span class="badge">Biar Nggak Ketuker</span>
-        <span class="mini-note">Bahasa Sehari-hari</span>
+        <span class="mini-note">Bahasa sederhana + istilah pendamping</span>
       </div>
-      <h2>Kenapa untung di hitungan bisa beda sama uang di tangan?</h2>
-      <p class="helper">Waktu harga-harga pada naik, 4 hal ini perlu dibedakan biar modal nggak ikut kepakai tanpa sadar:</p>
+      <h2>Arti istilah penting di kalkulator ini</h2>
+      <p class="helper">Tombol dan label tetap pakai bahasa sehari-hari, sementara keterangan akuntansi jadi pendamping biar makin jelas:</p>
 
       <div class="terms-grid">
         <div class="term-item">
-          <strong>1. Modal Pokok (HPP)</strong>
-          <span>Uang yang habis langsung buat bikin 1 barang atau ngerjain 1 jasa (bahan, kemasan, atau upah langsung).</span>
+          <strong>Modal per produk</strong>
+          <span class="term-acc">Istilah akuntansi: HPP per unit</span>
+          <span class="term-desc">Biaya produksi/pengerjaan dibagi jumlah produk atau pesanan yang benar-benar layak dijual.</span>
         </div>
         <div class="term-item">
-          <strong>2. Untung Kotor</strong>
-          <span>Total uang jualan dikurangi modal pokok barang/jasa yang laku—belum dipotong listrik, sewa, komisi, ongkir, atau promo.</span>
+          <strong>Uang hasil penjualan</strong>
+          <span class="term-acc">Istilah akuntansi: Omzet</span>
+          <span class="term-desc">Total nilai penjualan dari barang atau jasa yang terjual sebelum dipotong biaya apa pun.</span>
         </div>
         <div class="term-item">
-          <strong>3. Untung Bersih</strong>
-          <span>Sisa untung beneran setelah uang jualan dipotong modal pokok, biaya harian/bulanan, komisi, ongkir penjual, dan promo.</span>
+          <strong>Keuntungan kotor</strong>
+          <span class="term-acc">Istilah akuntansi: Laba kotor</span>
+          <span class="term-desc">Uang hasil penjualan dikurangi modal per produk (HPP) yang terjual.</span>
         </div>
         <div class="term-item">
-          <strong>4. Uang Kas (Tunai & Saldo)</strong>
-          <span>Uang beneran yang masuk ke tangan/rekening dikurangi uang yang keluar—termasuk barang belum laku atau jualan yang masih ngutang/tempo.</span>
+          <strong>Keuntungan usaha</strong>
+          <span class="term-acc">Istilah akuntansi: Laba usaha</span>
+          <span class="term-desc">Keuntungan kotor dikurangi biaya operasional dan biaya penjualan (komisi, ongkir, promo).</span>
+        </div>
+        <div class="term-item">
+          <strong>Uang masuk dan keluar</strong>
+          <span class="term-acc">Istilah akuntansi: Arus kas</span>
+          <span class="term-desc">Perkiraan pergerakan uang tunai/saldo nyata—dipengaruhi transaksi tempo/piutang dan stok belum terjual.</span>
+        </div>
+        <div class="term-item">
+          <strong>Titik impas</strong>
+          <span class="term-acc">Istilah akuntansi: Break Even Point (BEP)</span>
+          <span class="term-desc">Jumlah minimal produk atau pesanan yang harus terjual supaya biaya tetap usaha tertutup.</span>
         </div>
       </div>
     </section>
@@ -1009,7 +1038,7 @@
         <span class="mini-note">Tanpa akun / server luar</span>
       </div>
       <h2>Backup & Pulihkan Data</h2>
-      <p class="helper">Hitunganmu tersimpan otomatis di browser HP/laptop ini. Simpan file cadangan kalau mau pindah HP atau sebelum bersihin riwayat browser.</p>
+      <p class="helper">Hitunganmu tersimpan otomatis di browser perangkat ini. Simpan file cadangan kalau mau pindah HP atau bersihkan data browser.</p>
 
       <div class="backup-actions">
         <button type="button" class="btn-backup" onclick="exportBackup()">&#8595; Backup Data (Simpan File)</button>
@@ -1031,13 +1060,13 @@
     </section>
 
     <footer>
-      <div class="copy-line">Hak Cipta 2026 @dongkrakdigital — Kalkulator UMKM</div>
+      <div class="copy-line">Hak Cipta 2026 @dongkrakdigital — Kalkulator Cerdas UMKM v1.1</div>
       <div class="no-share">Khusus dipakai sendiri oleh pembeli. Tidak untuk disebarluaskan atau dibagikan ulang tanpa izin.</div>
     </footer>
   </div>
 
   <script>
-    const STORAGE_KEY = "kalkulator_umkm_2026_v4";
+    const STORAGE_KEY = "kalkulator_cerdas_umkm_2026_v1_1";
 
     function defaultState() {
       return {
@@ -1046,39 +1075,42 @@
         menus: {
           modal: {
             batchQty: "20",
-            wastedUnits: "0",
-            prodDirect: "140000",
-            opsAlloc: "20000",
-            channelFee: "0",
-            shippingSeller: "0",
-            adminTx: "0",
+            unusableQty: "0",
+            bahanBaku: "100000",
+            kemasan: "20000",
+            tenagaKerja: "20000",
+            overhead: "10000",
+            alatJasa: "5000",
+            opsJasa: "5000",
+            biayaPenjualan: "0",
             kenaikanBahanPct: "10",
             note: ""
           },
           harga: {
-            modalPerUnit: "8000",
-            marginPct: "40",
-            biayaTambahanPerUnit: "0",
+            hppPerUnit: "8000",
+            metodeHarga: "markup",
+            persenTarget: "40",
+            saluran: "langsung",
+            biayaSaluranPct: "0",
+            biayaSaluranTetapUnit: "0",
             biayaTetapPeriode: "0",
             pembulatan: "500",
-            kenaikanBahanPct: "10",
             note: ""
           },
           untung: {
             items: [
-              { name: "Jualan Utama", qty: 20, price: 12000, costPerUnit: 8000 }
+              { name: "Produk Utama", qty: 20, price: 12000, hppPerUnit: 8000 }
             ],
-            opsAlloc: "0",
-            komisiSaluran: "0",
-            ongkirPenjual: "0",
-            biayaPromosi: "0",
+            biayaOperasional: "10000",
+            biayaPenjualan: "5000",
+            stokBelumTerjualModal: "24000",
             piutangTempo: "0",
-            stokBelumLakuModal: "0",
             kenaikanBahanPct: "0",
             note: ""
           },
           tabungan: {
             targetDana: "3000000",
+            saldoAwal: "500000",
             setoranRutin: "100000",
             periode: "minggu",
             note: ""
@@ -1192,46 +1224,62 @@
     }
 
     function applyPreset(presetId) {
-      if (presetId === "contohUntung20") {
-        state.activeMenu = "untung";
-        state.menus.untung = {
-          ...state.menus.untung,
-          items: [{ name: "Jualan Utama", qty: 20, price: 12000, costPerUnit: 8000 }],
-          opsAlloc: "0",
-          komisiSaluran: "0",
-          ongkirPenjual: "0",
-          biayaPromosi: "0",
-          piutangTempo: "0",
-          stokBelumLakuModal: "0",
-          kenaikanBahanPct: "0"
-        };
-      } else if (presetId === "multiSaluran") {
-        state.activeMenu = "untung";
-        state.menus.untung = {
-          ...state.menus.untung,
-          items: [
-            { name: "Jual Langsung / WA", qty: 12, price: 12000, costPerUnit: 8000 },
-            { name: "Jual di Marketplace", qty: 8, price: 13000, costPerUnit: 8000 }
-          ],
-          opsAlloc: "10000",
-          komisiSaluran: "15000",
-          ongkirPenjual: "5000",
-          biayaPromosi: "5000",
-          piutangTempo: "0",
-          stokBelumLakuModal: "0",
-          kenaikanBahanPct: "0"
-        };
-      } else if (presetId === "kenaikan10") {
-        currentMenuData().kenaikanBahanPct = "10";
-      } else if (presetId === "kenaikan15") {
-        currentMenuData().kenaikanBahanPct = "15";
-      } else if (presetId === "adaTerbuang") {
+      if (presetId === "makananRumahan") {
+        state.bizType = "barang";
         state.activeMenu = "modal";
         state.menus.modal = {
           ...state.menus.modal,
           batchQty: "25",
-          wastedUnits: "2",
-          prodDirect: "175000"
+          unusableQty: "2",
+          bahanBaku: "100000",
+          kemasan: "20000",
+          tenagaKerja: "20000",
+          overhead: "10000",
+          biayaPenjualan: "5000",
+          kenaikanBahanPct: "20"
+        };
+      } else if (presetId === "resellerBarang") {
+        state.bizType = "barang";
+        state.activeMenu = "harga";
+        state.menus.harga = {
+          ...state.menus.harga,
+          hppPerUnit: "8000",
+          metodeHarga: "markup",
+          persenTarget: "50",
+          saluran: "marketplace",
+          biayaSaluranPct: "5",
+          biayaSaluranTetapUnit: "500",
+          biayaTetapPeriode: "0",
+          pembulatan: "500"
+        };
+      } else if (presetId === "jasaLaundry") {
+        state.bizType = "jasa";
+        state.activeMenu = "modal";
+        state.menus.modal = {
+          ...state.menus.modal,
+          batchQty: "30",
+          unusableQty: "1",
+          bahanBaku: "45000",
+          kemasan: "15000",
+          tenagaKerja: "60000",
+          overhead: "0",
+          alatJasa: "20000",
+          opsJasa: "25000",
+          biayaPenjualan: "0",
+          kenaikanBahanPct: "10"
+        };
+      } else if (presetId === "kenaikanBahan20") {
+        currentMenuData().kenaikanBahanPct = "20";
+      } else if (presetId === "contohUntung") {
+        state.activeMenu = "untung";
+        state.menus.untung = {
+          ...state.menus.untung,
+          items: [{ name: "Produk Utama", qty: 20, price: 12000, hppPerUnit: 8000 }],
+          biayaOperasional: "10000",
+          biayaPenjualan: "5000",
+          stokBelumTerjualModal: "24000",
+          piutangTempo: "0",
+          kenaikanBahanPct: "0"
         };
       }
       saveState();
@@ -1249,91 +1297,135 @@
       renderResultOnly();
     }
 
-    /* ---------------- MENU 1: HITUNG MODAL / BIAYA JASA ---------------- */
+    /* ---------------- MENU 1: HITUNG MODAL JUALAN (BARANG & JASA) ---------------- */
     function renderModalInputs(d) {
       const isJasa = state.bizType === "jasa";
-      const unitLabel = isJasa ? "Berapa pesanan jasa yang dikerjakan?" : "Berapa barang/bungkus yang dibuat?";
-      const wasteLabel = isJasa ? "Berapa yang harus diulang / mubazir?" : "Berapa yang nggak laku / kebuang?";
-      const prodLabel = isJasa
-        ? "Uang habis buat ngerjain jasa (bahan pendukung, alat, tenaga)"
-        : "Uang habis buat bikin barang (bahan baku, kemasan, upah bikin)";
+      const batchLabel = isJasa ? "Jumlah pesanan dalam 1 batch pengerjaan" : "Jumlah produk dalam 1 batch produksi";
+      const unusableLabel = isJasa ? "Pesanan gagal / harus diulang" : "Produk rusak / tidak layak jual";
 
-      return `
-        <div class="preset-row">
-          <button type="button" class="preset-chip" onclick="applyPreset('adaTerbuang')">Contoh: Ada yang kebuang</button>
-          <button type="button" class="preset-chip" onclick="applyPreset('kenaikan10')">Coba bahan naik +10%</button>
-          <button type="button" class="preset-chip" onclick="applyPreset('kenaikan15')">Coba bahan naik +15%</button>
-        </div>
-
-        <div class="grid-2">
-          <div class="field">
-            <label for="f_batchQty">${unitLabel}</label>
-            <span class="field-sub">Jumlah dalam sekali bikin / sekali jalan</span>
-            <input type="number" id="f_batchQty" class="num plain-num" min="1" step="1" value="${d.batchQty}" oninput="onFieldChange()" />
-          </div>
-          <div class="field">
-            <label for="f_wastedUnits">${wasteLabel}</label>
-            <span class="field-sub">Nggak ada? Isi 0 saja</span>
-            <input type="number" id="f_wastedUnits" class="num plain-num" min="0" step="1" value="${d.wastedUnits}" oninput="onFieldChange()" />
-          </div>
-        </div>
-
-        <div class="sub-box">
-          <div class="sub-box-title">Rincian Biaya (Nggak Ada? Isi Rp0)</div>
-          <div class="sub-box-desc">Kalau bayar listrik/sewa/internet per bulan, bagi secukupnya buat hitungan ini aja biar nggak kehitung dua kali.</div>
-
-          <div class="field">
-            <label for="f_prodDirect">${prodLabel}</label>
-            <div class="input-wrap">
-              <span class="prefix">Rp</span>
-              <input type="number" id="f_prodDirect" class="num" min="0" step="1000" value="${d.prodDirect}" oninput="onFieldChange()" />
-            </div>
-          </div>
-
-          <div class="grid-2" style="margin-bottom:0;">
+      const compFields = isJasa
+        ? `
+          <div class="grid-2">
             <div class="field" style="margin-bottom:0;">
-              <label for="f_opsAlloc">Biaya tempat & alat (porsinya)</label>
-              <span class="field-sub">Listrik, sewa, gas, atau kuota</span>
+              <label for="f_tenagaKerja">Biaya tenaga kerja</label>
+              <span class="field-sub">Upah langsung pengerjaan jasa</span>
               <div class="input-wrap">
                 <span class="prefix">Rp</span>
-                <input type="number" id="f_opsAlloc" class="num" min="0" step="1000" value="${d.opsAlloc}" oninput="onFieldChange()" />
+                <input type="number" id="f_tenagaKerja" class="num" min="0" step="1000" value="${d.tenagaKerja}" oninput="onFieldChange()" />
               </div>
             </div>
             <div class="field" style="margin-bottom:0;">
-              <label for="f_channelFee">Potongan jualan / reseller</label>
-              <span class="field-sub">Komisi aplikasi atau jatah reseller</span>
+              <label for="f_bahanBaku">Bahan pendukung</label>
+              <span class="field-sub">Misal: deterjen, parfum, plastik laundry, bahan habis pakai</span>
               <div class="input-wrap">
                 <span class="prefix">Rp</span>
-                <input type="number" id="f_channelFee" class="num" min="0" step="1000" value="${d.channelFee}" oninput="onFieldChange()" />
+                <input type="number" id="f_bahanBaku" class="num" min="0" step="1000" value="${d.bahanBaku}" oninput="onFieldChange()" />
               </div>
             </div>
           </div>
 
           <div class="grid-2" style="margin-top:12px; margin-bottom:0;">
             <div class="field" style="margin-bottom:0;">
-              <label for="f_shippingSeller">Ongkir yang kamu tanggung</label>
-              <span class="field-sub">Kalau pembeli yang bayar, isi Rp0</span>
+              <label for="f_alatJasa">Pemakaian alat</label>
+              <span class="field-sub">Porsi pemakaian mesin cuci, setrika, atau peralatan</span>
               <div class="input-wrap">
                 <span class="prefix">Rp</span>
-                <input type="number" id="f_shippingSeller" class="num" min="0" step="1000" value="${d.shippingSeller}" oninput="onFieldChange()" />
+                <input type="number" id="f_alatJasa" class="num" min="0" step="1000" value="${d.alatJasa}" oninput="onFieldChange()" />
               </div>
             </div>
             <div class="field" style="margin-bottom:0;">
-              <label for="f_adminTx">Biaya admin / transfer</label>
-              <span class="field-sub">Potongan pembayaran atau tarik saldo</span>
+              <label for="f_opsJasa">Biaya operasional pengerjaan</label>
+              <span class="field-sub">Listrik/air/tempat/kuota terkait pengerjaan batch</span>
               <div class="input-wrap">
                 <span class="prefix">Rp</span>
-                <input type="number" id="f_adminTx" class="num" min="0" step="1000" value="${d.adminTx}" oninput="onFieldChange()" />
+                <input type="number" id="f_opsJasa" class="num" min="0" step="1000" value="${d.opsJasa}" oninput="onFieldChange()" />
               </div>
+            </div>
+          </div>
+        `
+        : `
+          <div class="grid-2">
+            <div class="field" style="margin-bottom:0;">
+              <label for="f_bahanBaku">Biaya bahan baku</label>
+              <span class="field-sub">Bahan utama pembuatan produk (target simulasi kenaikan)</span>
+              <div class="input-wrap">
+                <span class="prefix">Rp</span>
+                <input type="number" id="f_bahanBaku" class="num" min="0" step="1000" value="${d.bahanBaku}" oninput="onFieldChange()" />
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="f_kemasan">Biaya kemasan</label>
+              <span class="field-sub">Boks, pouch, stiker, label, atau plastik</span>
+              <div class="input-wrap">
+                <span class="prefix">Rp</span>
+                <input type="number" id="f_kemasan" class="num" min="0" step="1000" value="${d.kemasan}" oninput="onFieldChange()" />
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top:12px; margin-bottom:0;">
+            <div class="field" style="margin-bottom:0;">
+              <label for="f_tenagaKerja">Tenaga kerja langsung</label>
+              <span class="field-sub">Upah bikin/masak/mengemas langsung per batch</span>
+              <div class="input-wrap">
+                <span class="prefix">Rp</span>
+                <input type="number" id="f_tenagaKerja" class="num" min="0" step="1000" value="${d.tenagaKerja}" oninput="onFieldChange()" />
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="f_overhead">Overhead produksi</label>
+              <span class="field-sub">Gas, listrik produksi, atau biaya pendukung batch</span>
+              <div class="input-wrap">
+                <span class="prefix">Rp</span>
+                <input type="number" id="f_overhead" class="num" min="0" step="1000" value="${d.overhead}" oninput="onFieldChange()" />
+              </div>
+            </div>
+          </div>
+        `;
+
+      return `
+        <div class="preset-row">
+          <button type="button" class="preset-chip" onclick="applyPreset('makananRumahan')">Uji: Makanan Rumahan</button>
+          <button type="button" class="preset-chip" onclick="applyPreset('jasaLaundry')">Uji: Jasa Laundry</button>
+          <button type="button" class="preset-chip" onclick="applyPreset('kenaikanBahan20')">Simulasi Bahan +20%</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="f_batchQty">${batchLabel}</label>
+            <span class="field-sub">Total unit/pesanan dalam 1 kali jalan</span>
+            <input type="number" id="f_batchQty" class="num plain-num" min="1" step="1" value="${d.batchQty}" oninput="onFieldChange()" />
+          </div>
+          <div class="field">
+            <label for="f_unusableQty">${unusableLabel}</label>
+            <span class="field-sub">Dikurangi dari jumlah yang layak dijual</span>
+            <input type="number" id="f_unusableQty" class="num plain-num" min="0" step="1" value="${d.unusableQty}" oninput="onFieldChange()" />
+          </div>
+        </div>
+
+        <div class="sub-box">
+          <div class="sub-box-title">${isJasa ? "Komponen Biaya Pengerjaan Jasa (Per Batch)" : "Komponen Biaya Produksi (Per Batch)"}</div>
+          <div class="sub-box-desc">Biaya produksi dipisahkan dari biaya penjualan supaya modal bikin produk tetap akurat.</div>
+          ${compFields}
+        </div>
+
+        <div class="sub-box">
+          <div class="sub-box-title">Biaya Penjualan (Dipisah dari Biaya Produksi)</div>
+          <div class="sub-box-desc">Misal ongkir penjual, potongan saluran jual, atau promosi khusus batch ini. Nggak ada? Isi Rp0.</div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="f_biayaPenjualan">Biaya penjualan batch ini</label>
+            <div class="input-wrap">
+              <span class="prefix">Rp</span>
+              <input type="number" id="f_biayaPenjualan" class="num" min="0" step="1000" value="${d.biayaPenjualan}" oninput="onFieldChange()" />
             </div>
           </div>
         </div>
 
         <div class="sub-box" style="margin-bottom:0;">
-          <div class="sub-box-title">Kalau Harga Bahan Naik, Jadi Berapa?</div>
-          <div class="sub-box-desc">Coba cek berapa tambahan uang yang harus disiapin kalau harga bahan naik.</div>
+          <div class="sub-box-title">Simulasi Kenaikan Harga Bahan</div>
+          <div class="sub-box-desc">Kenaikan persentase hanya diterapkan ke bahan utama/pendukung, tidak otomatis menaikkan seluruh komponen biaya.</div>
           <div class="field" style="margin-bottom:0;">
-            <label for="f_kenaikanBahanPct">Perkiraan bahan naik (%)</label>
+            <label for="f_kenaikanBahanPct">Kenaikan harga bahan (%)</label>
             <div class="input-wrap">
               <input type="number" id="f_kenaikanBahanPct" class="num with-suffix" min="0" max="300" step="1" value="${d.kenaikanBahanPct}" oninput="onFieldChange()" />
               <span class="suffix">%</span>
@@ -1345,102 +1437,120 @@
 
     function computeModal(d) {
       const isJasa = state.bizType === "jasa";
-      const unitWord = isJasa ? "pesanan" : "barang";
-      const qty = Math.max(1, Math.floor(numVal(d.batchQty) || 1));
-      const waste = Math.min(qty - 1, Math.max(0, Math.floor(numVal(d.wastedUnits))));
-      const sellableQty = Math.max(1, qty - waste);
+      const unitWord = isJasa ? "pesanan" : "unit";
+      const batchQty = Math.max(1, Math.floor(numVal(d.batchQty) || 1));
+      const unusable = Math.min(batchQty - 1, Math.max(0, Math.floor(numVal(d.unusableQty))));
+      const layakJual = Math.max(1, batchQty - unusable);
 
-      const prod = numVal(d.prodDirect);
-      const ops = numVal(d.opsAlloc);
-      const channel = numVal(d.channelFee);
-      const ship = numVal(d.shippingSeller);
-      const admin = numVal(d.adminTx);
+      const bahan = numVal(d.bahanBaku);
+      const tenaga = numVal(d.tenagaKerja);
+      const biayaJual = numVal(d.biayaPenjualan);
       const hikePct = numVal(d.kenaikanBahanPct);
 
-      const totalModalBatch = prod + ops + channel + ship + admin;
-      const hppPerDibuat = prod / qty;
-      const modalEfektifPerDijual = totalModalBatch / sellableQty;
+      const totalBiayaProduksi = isJasa
+        ? tenaga + bahan + numVal(d.alatJasa) + numVal(d.opsJasa)
+        : bahan + numVal(d.kemasan) + tenaga + numVal(d.overhead);
 
-      const prodBaru = prod * (1 + hikePct / 100);
-      const totalModalBaru = prodBaru + ops + channel + ship + admin;
-      const modalEfektifBaruPerUnit = totalModalBaru / sellableQty;
+      const hppPerUnit = totalBiayaProduksi / layakJual;
+
+      // Simulasi kenaikan hanya pada komponen bahan baku / bahan pendukung
+      const bahanSimulasi = bahan * (1 + hikePct / 100);
+      const selisihBahan = bahanSimulasi - bahan;
+      const totalBiayaProduksiBaru = totalBiayaProduksi + selisihBahan;
+      const hppPerUnitBaru = totalBiayaProduksiBaru / layakJual;
+      const selisihHppPerUnit = hppPerUnitBaru - hppPerUnit;
+
+      const compSummary = isJasa
+        ? `Tenaga kerja ${fmt(tenaga)} + bahan pendukung ${fmt(bahan)} + alat ${fmt(numVal(d.alatJasa))} + operasional ${fmt(numVal(d.opsJasa))}`
+        : `Bahan baku ${fmt(bahan)} + kemasan ${fmt(numVal(d.kemasan))} + tenaga kerja ${fmt(tenaga)} + overhead ${fmt(numVal(d.overhead))}`;
 
       return {
-        heading: isJasa ? "Hasil Hitung Biaya Jasa" : "Hasil Hitung Modal",
-        pillText: `${qty} ${unitWord} (${sellableQty} bisa dijual)`,
-        pillClass: waste > 0 ? "warn" : "",
+        heading: isJasa ? "Hasil Hitung Biaya Pengerjaan Jasa" : "Hasil Hitung Modal Produksi",
+        pillText: `${layakJual} ${unitWord} layak jual`,
+        pillClass: unusable > 0 ? "warn" : "",
         heroBox: {
-          label: `Modal Asli Tiap 1 ${isJasa ? "Pesanan" : "Barang"} Siap Jual`,
-          amount: fmt(modalEfektifPerDijual),
-          sub: `Total semua uang keluar ${fmt(totalModalBatch)} buat ${qty} ${unitWord}${waste > 0 ? ` (karena ${waste} ${unitWord} kebuang/nggak laku, tiap ${sellableQty} ${unitWord} yang bisa dijual ikut menanggung jadi ${fmt(modalEfektifPerDijual)})` : ""}.`
+          label: "Modal per produk • HPP per unit (layak jual)",
+          amount: fmt(hppPerUnit),
+          sub: `Total biaya produksi / biaya produksi per batch ${fmt(totalBiayaProduksi)} dibagi ${layakJual} ${unitWord} layak jual (dari ${batchQty} ${unitWord}, ${unusable} tidak layak jual).`
         },
         rows: [
           {
-            label: isJasa ? "Biaya langsung ngerjain jasa" : "Modal bikin barang (bahan & kemasan)",
-            desc: `Rata-rata ${fmt(hppPerDibuat)} per ${unitWord} yang dibuat`,
-            val: fmt(prod),
+            label: isJasa ? "Total biaya pengerjaan / biaya per batch" : "Total biaya produksi / biaya produksi per batch",
+            acc: isJasa ? "Total biaya batch jasa" : "Biaya produksi per batch",
+            desc: compSummary,
+            val: fmt(totalBiayaProduksi),
             hi: false
           },
           {
-            label: "Total biaya tambahan & potongan",
-            desc: `Tempat/alat ${fmt(ops)} + potongan jualan ${fmt(channel)} + ongkir ${fmt(ship)} + admin ${fmt(admin)}`,
-            val: fmt(ops + channel + ship + admin),
+            label: "Modal per produk (layak jual)",
+            acc: "HPP per unit",
+            desc: `Dihitung dari ${fmt(totalBiayaProduksi)} ÷ ${layakJual} ${unitWord} layak jual`,
+            val: fmt(hppPerUnit),
+            hi: true
+          },
+          {
+            label: "Biaya penjualan (terpisah dari produksi)",
+            acc: "Beban penjualan batch",
+            desc: "Tidak dicampur ke HPP produksi agar modal bikin produk tetap jelas",
+            val: fmt(biayaJual),
             hi: false
           },
           {
-            label: `Kalau bahan naik +${hikePct}%, total modal jadi`,
-            desc: `Modal per ${unitWord} siap jual ikut jadi ${fmt(modalEfektifBaruPerUnit)}`,
-            val: fmt(totalModalBaru),
+            label: `Simulasi bahan naik +${hikePct}% (HPP per unit baru)`,
+            acc: `Bahan naik +${selisihBahan >= 0 ? fmt(selisihBahan) : fmt(0)} saja`,
+            desc: `Total biaya produksi jadi ${fmt(totalBiayaProduksiBaru)} • HPP per unit baru ${fmt(hppPerUnitBaru)} (naik ${selisihHppPerUnit >= 0 ? "+" : ""}${fmt(selisihHppPerUnit)}/${unitWord})`,
+            val: fmt(hppPerUnitBaru),
             hi: true,
             warn: hikePct > 0
           }
         ],
-        explanation: `<strong>Artinya gampang gini:</strong> ${fmt(prod)} itu modal pokok bikinnya, dan ${fmt(totalModalBatch)} itu total uang keluar semuanya. ${waste > 0 ? `Karena ada ${waste} ${unitWord} yang nggak laku/kebuang, biayanya numpang ke ${sellableQty} ${unitWord} yang masih bisa dijual.` : "Semua dihitung bisa dijual."} Kalau bahan naik ${hikePct}%, siapin dana ekstra ${fmt(totalModalBaru - totalModalBatch)} buat bikin jumlah yang sama.`
+        explanation: `<strong>Dampak hitungan:</strong> Total biaya produksi per batch adalah <strong>${fmt(totalBiayaProduksi)}</strong>, sehingga modal per produk (HPP per unit) untuk <strong>${layakJual}</strong> ${unitWord} layak jual sebesar <strong>${fmt(hppPerUnit)}</strong>. Jika bahan naik <strong>${hikePct}%</strong>, kenaikan hanya menambah biaya bahan sebesar <strong>${fmt(selisihBahan)}</strong> (komponen lain tetap), sehingga HPP per unit menjadi <strong>${fmt(hppPerUnitBaru)}</strong>.`
       };
     }
 
-    /* ---------------- MENU 2: HITUNG HARGA JUAL & TITIK BALIK MODAL ---------------- */
+    /* ---------------- MENU 2: HITUNG HARGA JUAL PRODUK ---------------- */
     function renderHargaInputs(d) {
       const isJasa = state.bizType === "jasa";
+      const unitWord = isJasa ? "pesanan" : "unit";
+
       return `
         <div class="preset-row">
-          <button type="button" class="preset-chip" onclick="applyPreset('kenaikan10')">Coba bahan naik +10%</button>
-          <button type="button" class="preset-chip" onclick="applyPreset('kenaikan15')">Coba bahan naik +15%</button>
+          <button type="button" class="preset-chip" onclick="applyPreset('resellerBarang')">Uji: Reseller Barang (Markup 50%)</button>
         </div>
 
         <div class="grid-2">
           <div class="field">
-            <label for="f_modalPerUnit">Modal tiap 1 ${isJasa ? "pesanan jasa" : "barang"}</label>
-            <span class="field-sub">Uang yang kepakai buat 1 ${isJasa ? "pesanan" : "barang"}</span>
+            <label for="f_hppPerUnit">Modal per produk (HPP per unit)</label>
+            <span class="field-sub">Contoh: Rp8.000 per ${unitWord}</span>
             <div class="input-wrap">
               <span class="prefix">Rp</span>
-              <input type="number" id="f_modalPerUnit" class="num" min="0" step="500" value="${d.modalPerUnit}" oninput="onFieldChange()" />
+              <input type="number" id="f_hppPerUnit" class="num" min="0" step="500" value="${d.hppPerUnit}" oninput="onFieldChange()" />
             </div>
           </div>
 
           <div class="field">
-            <label for="f_biayaTambahanPerUnit">Biaya tambahan tiap 1 ${isJasa ? "pesanan" : "barang"}</label>
-            <span class="field-sub">Potongan aplikasi, ongkir, admin, atau porsi biaya</span>
-            <div class="input-wrap">
-              <span class="prefix">Rp</span>
-              <input type="number" id="f_biayaTambahanPerUnit" class="num" min="0" step="500" value="${d.biayaTambahanPerUnit}" oninput="onFieldChange()" />
-            </div>
+            <label for="f_metodeHarga">Metode hitung harga jual</label>
+            <span class="field-sub">Markup dari modal vs Margin dari harga jual</span>
+            <select id="f_metodeHarga" onchange="onFieldChange()">
+              <option value="markup" ${d.metodeHarga === "markup" ? "selected" : ""}>Markup (% dari HPP)</option>
+              <option value="margin" ${d.metodeHarga === "margin" ? "selected" : ""}>Margin (% dari Harga Jual)</option>
+            </select>
           </div>
         </div>
 
         <div class="grid-2">
           <div class="field">
-            <label for="f_marginPct">Mau ambil untung berapa persen?</label>
-            <span class="field-sub">Persen untung di atas total modal</span>
+            <label for="f_persenTarget">${d.metodeHarga === "margin" ? "Target margin (% dari harga jual)" : "Target markup (% dari HPP)"}</label>
+            <span class="field-sub">${d.metodeHarga === "margin" ? "Contoh: margin 25% berarti modal 75% dari harga jual" : "Contoh: markup 50% dari Rp8.000 = tambahan Rp4.000"}</span>
             <div class="input-wrap">
-              <input type="number" id="f_marginPct" class="num with-suffix" min="0" max="500" step="5" value="${d.marginPct}" oninput="onFieldChange()" />
+              <input type="number" id="f_persenTarget" class="num with-suffix" min="0" max="500" step="5" value="${d.persenTarget}" oninput="onFieldChange()" />
               <span class="suffix">%</span>
             </div>
           </div>
 
           <div class="field">
-            <label for="f_pembulatan">Bulatkan harga jual</label>
-            <span class="field-sub">Biar gampang ditulis & gampang ngasih kembalian</span>
+            <label for="f_pembulatan">Pembulatan harga jual</label>
+            <span class="field-sub">Biar gampang ditransaksikan</span>
             <select id="f_pembulatan" onchange="onFieldChange()">
               <option value="0" ${d.pembulatan === "0" ? "selected" : ""}>Biarkan pas</option>
               <option value="500" ${d.pembulatan === "500" ? "selected" : ""}>Bulatkan ke atas Rp500</option>
@@ -1449,23 +1559,44 @@
           </div>
         </div>
 
-        <div class="grid-2" style="margin-bottom:0;">
-          <div class="field" style="margin-bottom:0;">
-            <label for="f_biayaTetapPeriode">Biaya tetap (sewa/listrik/alat)</label>
-            <span class="field-sub">Opsional, buat ngitung minimal laku biar balik modal</span>
-            <div class="input-wrap">
-              <span class="prefix">Rp</span>
-              <input type="number" id="f_biayaTetapPeriode" class="num" min="0" step="5000" value="${d.biayaTetapPeriode}" oninput="onFieldChange()" />
-            </div>
+        <div class="sub-box">
+          <div class="sub-box-title">Biaya Saluran Penjualan (Per ${isJasa ? "Pesanan" : "Unit"})</div>
+          <div class="sub-box-desc">Pilih saluran jualan lalu isi potongan persentase atau biaya tetap per ${unitWord} (misal marketplace, reseller, toko, atau jual langsung). Isi 0 jika tidak ada.</div>
+
+          <div class="field">
+            <label for="f_saluran">Saluran penjualan</label>
+            <select id="f_saluran" onchange="onFieldChange()">
+              <option value="langsung" ${d.saluran === "langsung" ? "selected" : ""}>Penjualan Langsung (WA / Toko Sendiri)</option>
+              <option value="marketplace" ${d.saluran === "marketplace" ? "selected" : ""}>Marketplace</option>
+              <option value="reseller" ${d.saluran === "reseller" ? "selected" : ""}>Reseller / Agen</option>
+              <option value="toko" ${d.saluran === "toko" ? "selected" : ""}>Titip Jual / Toko Mitra</option>
+            </select>
           </div>
 
-          <div class="field" style="margin-bottom:0;">
-            <label for="f_kenaikanBahanPct">Kalau harga bahan naik (%)</label>
-            <span class="field-sub">Cek harga jual baru kalau bahan ikut naik</span>
-            <div class="input-wrap">
-              <input type="number" id="f_kenaikanBahanPct" class="num with-suffix" min="0" max="300" step="1" value="${d.kenaikanBahanPct}" oninput="onFieldChange()" />
-              <span class="suffix">%</span>
+          <div class="grid-2" style="margin-bottom:0;">
+            <div class="field" style="margin-bottom:0;">
+              <label for="f_biayaSaluranPct">Potongan saluran (% harga jual)</label>
+              <div class="input-wrap">
+                <input type="number" id="f_biayaSaluranPct" class="num with-suffix" min="0" max="95" step="0.5" value="${d.biayaSaluranPct}" oninput="onFieldChange()" />
+                <span class="suffix">%</span>
+              </div>
             </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="f_biayaSaluranTetapUnit">Biaya tetap saluran / ongkir per ${unitWord}</label>
+              <div class="input-wrap">
+                <span class="prefix">Rp</span>
+                <input type="number" id="f_biayaSaluranTetapUnit" class="num" min="0" step="500" value="${d.biayaSaluranTetapUnit}" oninput="onFieldChange()" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom:0;">
+          <label for="f_biayaTetapPeriode">Biaya tetap usaha per periode (opsional)</label>
+          <span class="field-sub">Dipakai untuk menghitung titik impas / Break Even Point (BEP)</span>
+          <div class="input-wrap">
+            <span class="prefix">Rp</span>
+            <input type="number" id="f_biayaTetapPeriode" class="num" min="0" step="10000" value="${d.biayaTetapPeriode}" oninput="onFieldChange()" />
           </div>
         </div>
       `;
@@ -1473,93 +1604,124 @@
 
     function computeHarga(d) {
       const isJasa = state.bizType === "jasa";
-      const unitWord = isJasa ? "pesanan" : "barang";
-      const modalDasar = numVal(d.modalPerUnit);
-      const tambahan = numVal(d.biayaTambahanPerUnit);
-      const marginPct = numVal(d.marginPct);
+      const unitWord = isJasa ? "pesanan" : "unit";
+      const hpp = numVal(d.hppPerUnit);
+      const metode = d.metodeHarga === "margin" ? "margin" : "markup";
+      const pct = numVal(d.persenTarget);
       const stepRound = numVal(d.pembulatan);
+      const saluranPct = numVal(d.biayaSaluranPct);
+      const saluranTetap = numVal(d.biayaSaluranTetapUnit);
       const biayaTetap = numVal(d.biayaTetapPeriode);
-      const hikePct = numVal(d.kenaikanBahanPct);
 
-      const totalBiayaAwal = modalDasar + tambahan;
-      const hargaMentahAwal = totalBiayaAwal * (1 + marginPct / 100);
-      const hargaJualAwal = roundUpStep(hargaMentahAwal, stepRound);
-      const untungAktualAwal = hargaJualAwal - totalBiayaAwal;
+      const saluranNames = {
+        langsung: "Penjualan Langsung",
+        marketplace: "Marketplace",
+        reseller: "Reseller",
+        toko: "Toko / Titip Jual"
+      };
+      const saluranLabel = saluranNames[d.saluran] || "Penjualan Langsung";
 
-      const modalBaru = modalDasar * (1 + hikePct / 100);
-      const totalBiayaBaru = modalBaru + tambahan;
-      const hargaMentahBaru = totalBiayaBaru * (1 + marginPct / 100);
-      const hargaJualBaru = roundUpStep(hargaMentahBaru, stepRound);
-      const selisihHarga = hargaJualBaru - hargaJualAwal;
+      let hargaMentah = hpp;
+      let marginWarning = "";
+      if (metode === "margin") {
+        if (pct >= 100) {
+          marginWarning = "Margin di atas 100% tidak valid; dihitung berdasarkan HPP.";
+          hargaMentah = hpp * 1.5;
+        } else {
+          hargaMentah = hpp / (1 - pct / 100);
+        }
+      } else {
+        hargaMentah = hpp * (1 + pct / 100);
+      }
 
-      const bepUnits = biayaTetap > 0 && untungAktualAwal > 0 ? Math.ceil(biayaTetap / untungAktualAwal) : 0;
+      const hargaJual = roundUpStep(hargaMentah, stepRound);
+      const labaSebelumJual = hargaJual - hpp;
+      const biayaSaluranUnit = Math.round(hargaJual * (saluranPct / 100)) + saluranTetap;
+      const estimasiLabaPerUnit = labaSebelumJual - biayaSaluranUnit;
+
+      const markupSetaraPct = hpp > 0 ? ((hargaJual - hpp) / hpp) * 100 : 0;
+      const marginSetaraPct = hargaJual > 0 ? ((hargaJual - hpp) / hargaJual) * 100 : 0;
+
+      const bepUnits = biayaTetap > 0 && estimasiLabaPerUnit > 0 ? Math.ceil(biayaTetap / estimasiLabaPerUnit) : 0;
 
       const rows = [
         {
-          label: `Total modal tiap 1 ${unitWord} sekarang`,
-          desc: `Modal pokok ${fmt(modalDasar)} + biaya tambahan ${fmt(tambahan)}`,
-          val: fmt(totalBiayaAwal),
+          label: "Modal per produk",
+          acc: "HPP per unit",
+          desc: "Biaya dasar per unit/pesanan",
+          val: fmt(hpp),
           hi: false
         },
         {
-          label: `Untung kotor tiap 1 ${unitWord}`,
-          desc: stepRound > 0 ? `Setelah dibulatkan ke atas kelipatan ${fmt(stepRound)}` : `Dari target untung ${marginPct}%`,
-          val: fmt(untungAktualAwal),
-          hi: false
+          label: "Laba sebelum biaya penjualan",
+          acc: "Laba kotor per unit",
+          desc: `Harga jual ${fmt(hargaJual)} − HPP ${fmt(hpp)} (setara markup ${markupSetaraPct.toFixed(1)}% / margin ${marginSetaraPct.toFixed(1)}%)`,
+          val: fmt(labaSebelumJual),
+          hi: true
         },
         {
-          label: `Kalau bahan naik +${hikePct}%, harga jual jadi`,
-          desc: `Modal baru ${fmt(modalBaru)} (beda ${selisihHarga >= 0 ? "+" : ""}${fmt(selisihHarga)} dari harga sekarang)`,
-          val: fmt(hargaJualBaru),
+          label: `Biaya saluran penjualan (${saluranLabel})`,
+          acc: "Beban saluran per unit",
+          desc: `Potongan ${saluranPct}% + biaya tetap ${fmt(saluranTetap)} per ${unitWord}`,
+          val: fmt(biayaSaluranUnit),
+          hi: false,
+          warn: biayaSaluranUnit > 0
+        },
+        {
+          label: `Estimasi laba bersih per ${unitWord}`,
+          acc: "Laba bersih setelah saluran jual",
+          desc: `Laba sebelum biaya penjualan ${fmt(labaSebelumJual)} − biaya saluran ${fmt(biayaSaluranUnit)}`,
+          val: fmt(estimasiLabaPerUnit),
           hi: true,
-          warn: hikePct > 0
+          warn: estimasiLabaPerUnit <= 0
         }
       ];
 
       if (biayaTetap > 0) {
         rows.push({
-          label: "Minimal harus laku biar balik modal",
-          desc: untungAktualAwal > 0
-            ? `Buat nutup biaya tetap ${fmt(biayaTetap)} dengan untung ${fmt(untungAktualAwal)}/${unitWord}`
-            : "Harga jual belum lebih tinggi dari modal per unit",
-          val: untungAktualAwal > 0 ? `${bepUnits} ${unitWord}` : "Belum balik modal",
+          label: "Titik impas",
+          acc: "Break Even Point (BEP)",
+          desc: estimasiLabaPerUnit > 0
+            ? `Minimal terjual untuk menutup biaya tetap ${fmt(biayaTetap)}`
+            : "Estimasi laba per unit belum positif untuk menutup biaya tetap",
+          val: estimasiLabaPerUnit > 0 ? `${bepUnits} ${unitWord}` : "Belum tercapai",
           hi: false
         });
       }
 
       return {
-        heading: "Saran Harga Jual & Balik Modal",
-        pillText: `Untung ${marginPct}%`,
-        pillClass: hikePct > 0 ? "warn" : "",
+        heading: "Hasil Hitung Harga Jual & Estimasi Laba",
+        pillText: metode === "margin" ? `Metode Margin ${pct}%` : `Metode Markup ${pct}%`,
+        pillClass: estimasiLabaPerUnit <= 0 ? "loss" : "",
         heroBox: {
-          label: `Saran Harga Jual Tiap 1 ${isJasa ? "Pesanan" : "Barang"}`,
-          amount: fmt(hargaJualAwal),
-          sub: `Dari modal ${fmt(totalBiayaAwal)} + untung ${fmt(untungAktualAwal)} tiap ${unitWord}. Jangan jual di bawah ${fmt(totalBiayaAwal)} biar nggak nombok.`
+          label: `Saran Harga Jual per ${isJasa ? "Pesanan" : "Unit"}`,
+          amount: fmt(hargaJual),
+          sub: `HPP ${fmt(hpp)} • Laba sebelum biaya penjualan ${fmt(labaSebelumJual)} • Estimasi laba per ${unitWord} setelah biaya saluran: ${fmt(estimasiLabaPerUnit)}.`
         },
         rows,
-        explanation: `<strong>Artinya gampang gini:</strong> Kalau harga bahan naik ${hikePct}% tapi harga jual ditahan, untungmu kesedot ${fmt(modalBaru - modalDasar)} tiap ${unitWord}. ${bepUnits > 0 ? `Kamu juga perlu laku minimal <strong>${bepUnits} ${unitWord}</strong> buat nutup biaya tetap ${fmt(biayaTetap)}.` : ""}`
+        explanation: `<strong>Perbedaan Markup vs Margin:</strong> <em>Markup</em> dihitung dari HPP (contoh: HPP Rp8.000 + markup 50% = Rp12.000; sedangkan Rp8.000 ke Rp12.000 itu laba Rp4.000 atau <strong>margin 33,3%</strong> dari harga jual, bukan 40%). ${marginWarning ? `<strong>Catatan:</strong> ${marginWarning} ` : ""}Selalu cek potongan saluran jual agar laba per ${unitWord} tetap aman.`
       };
     }
 
-    /* ---------------- MENU 3: UNTUNG RUGI & UANG KAS ---------------- */
+    /* ---------------- MENU 3: UNTUNG RUGI & ESTIMASI ARUS KAS ---------------- */
     function addSaleItem() {
       const d = state.menus.untung;
       const nameEl = document.getElementById("newSaleName");
       const qtyEl = document.getElementById("newSaleQty");
       const priceEl = document.getElementById("newSalePrice");
-      const costEl = document.getElementById("newSaleCost");
+      const hppEl = document.getElementById("newSaleHpp");
 
-      const name = (nameEl ? nameEl.value : "").trim() || "Jualan Lain";
+      const name = (nameEl ? nameEl.value : "").trim() || "Item Penjualan";
       const qty = Math.max(1, Math.floor(numVal(qtyEl ? qtyEl.value : 0)));
       const price = numVal(priceEl ? priceEl.value : 0);
-      const costPerUnit = numVal(costEl ? costEl.value : 0);
+      const hppPerUnit = numVal(hppEl ? hppEl.value : 0);
 
       if (price <= 0) {
-        showToast("Isi dulu harga jualnya sebelum ditambah.");
+        showToast("Isi dulu harga jualnya sebelum menambah baris.");
         return;
       }
 
-      d.items.push({ name, qty, price, costPerUnit });
+      d.items.push({ name, qty, price, hppPerUnit });
       saveState();
       showToast("");
       renderAll();
@@ -1568,7 +1730,7 @@
     function removeSaleItem(idx) {
       const d = state.menus.untung;
       if (d.items.length <= 1) {
-        showToast("Sisakan minimal 1 baris jualan ya.");
+        showToast("Sisakan minimal 1 baris penjualan ya.");
         return;
       }
       d.items.splice(idx, 1);
@@ -1577,14 +1739,13 @@
     }
 
     function renderUntungInputs(d) {
-      const isJasa = state.bizType === "jasa";
       const listHtml = d.items
         .map(
           (it, idx) => `
           <div class="mini-row">
             <div>
               <div class="mini-row-title">${escapeHtml(it.name)} (${it.qty} × ${fmt(it.price)})</div>
-              <div class="mini-row-sub num">Uang jualan: ${fmt(it.qty * it.price)} • Modal pokok: ${fmt(it.qty * it.costPerUnit)} (${fmt(it.costPerUnit)}/${isJasa ? "jasa" : "unit"})</div>
+              <div class="mini-row-sub num">Uang hasil penjualan (omzet): ${fmt(it.qty * it.price)} • HPP terjual: ${fmt(it.qty * it.hppPerUnit)} (${fmt(it.hppPerUnit)}/unit)</div>
             </div>
             <button type="button" class="btn-del" onclick="removeSaleItem(${idx})">Hapus</button>
           </div>
@@ -1594,25 +1755,24 @@
 
       return `
         <div class="preset-row">
-          <button type="button" class="preset-chip" onclick="applyPreset('contohUntung20')">Contoh: 20 bungkus @Rp12rb</button>
-          <button type="button" class="preset-chip" onclick="applyPreset('multiSaluran')">Contoh: WA + Marketplace</button>
-          <button type="button" class="preset-chip" onclick="applyPreset('kenaikan10')">Coba modal naik +10%</button>
+          <button type="button" class="preset-chip" onclick="applyPreset('contohUntung')">Contoh: 20 unit @Rp12rb (HPP Rp8rb)</button>
+          <button type="button" class="preset-chip" onclick="applyPreset('kenaikanBahan20')">Simulasi HPP Bahan +20%</button>
         </div>
 
         <div class="sub-box">
-          <div class="sub-box-title">Catatan Jualan (Bisa Lebih dari 1 Barang / Tempat Jualan)</div>
-          <div class="sub-box-desc">Boleh tambah beberapa barang atau pisahin jualan lewat WA dan marketplace biar ketahuan totalnya.</div>
+          <div class="sub-box-title">Uang Hasil Penjualan (Omzet) & HPP Produk Terjual</div>
+          <div class="sub-box-desc">Masukkan unit yang benar-benar terjual, harga jualnya, dan HPP per unit yang terjual.</div>
 
           <div class="add-item-grid">
-            <input type="text" id="newSaleName" class="span-2" placeholder="Nama barang / tempat jualan" />
-            <input type="number" id="newSaleQty" class="num plain-num" min="1" step="1" placeholder="Laku" />
+            <input type="text" id="newSaleName" class="span-2" placeholder="Nama produk / layanan" />
+            <input type="number" id="newSaleQty" class="num plain-num" min="1" step="1" placeholder="Terjual" />
             <div class="input-wrap">
               <span class="prefix">Rp</span>
               <input type="number" id="newSalePrice" class="num" min="0" step="500" placeholder="Harga jual" />
             </div>
             <div class="input-wrap">
               <span class="prefix">Rp</span>
-              <input type="number" id="newSaleCost" class="num" min="0" step="500" placeholder="Modal/unit" />
+              <input type="number" id="newSaleHpp" class="num" min="0" step="500" placeholder="HPP/unit" />
             </div>
             <button type="button" class="btn-add span-2" onclick="addSaleItem()">+ Tambah Baris</button>
           </div>
@@ -1621,69 +1781,54 @@
         </div>
 
         <div class="sub-box">
-          <div class="sub-box-title">Potongan & Biaya Lain (Nggak Ada? Isi Rp0)</div>
-          <div class="sub-box-desc">Ini yang sering bikin untung kelihatan lumayan di awal, tapi pas dihitung akhir tinggal sedikit.</div>
+          <div class="sub-box-title">Biaya Operasional & Biaya Penjualan (Dipisah)</div>
+          <div class="sub-box-desc">Keuntungan kotor dikurangi kedua biaya ini menghasilkan keuntungan usaha (laba usaha).</div>
 
-          <div class="grid-2">
+          <div class="grid-2" style="margin-bottom:0;">
             <div class="field" style="margin-bottom:0;">
-              <label for="f_komisiSaluran">Potongan aplikasi / reseller</label>
+              <label for="f_biayaOperasional">Biaya operasional</label>
+              <span class="field-sub">Listrik, air, sewa, internet, atau operasional umum</span>
               <div class="input-wrap">
                 <span class="prefix">Rp</span>
-                <input type="number" id="f_komisiSaluran" class="num" min="0" step="1000" value="${d.komisiSaluran}" oninput="onFieldChange()" />
+                <input type="number" id="f_biayaOperasional" class="num" min="0" step="1000" value="${d.biayaOperasional}" oninput="onFieldChange()" />
               </div>
             </div>
             <div class="field" style="margin-bottom:0;">
-              <label for="f_ongkirPenjual">Ongkir yang kamu bayar</label>
+              <label for="f_biayaPenjualan">Biaya penjualan</label>
+              <span class="field-sub">Komisi marketplace/reseller, ongkir penjual, atau promo</span>
               <div class="input-wrap">
                 <span class="prefix">Rp</span>
-                <input type="number" id="f_ongkirPenjual" class="num" min="0" step="1000" value="${d.ongkirPenjual}" oninput="onFieldChange()" />
-              </div>
-            </div>
-          </div>
-
-          <div class="grid-2" style="margin-top:12px; margin-bottom:0;">
-            <div class="field" style="margin-bottom:0;">
-              <label for="f_biayaPromosi">Biaya promo / iklan / admin</label>
-              <div class="input-wrap">
-                <span class="prefix">Rp</span>
-                <input type="number" id="f_biayaPromosi" class="num" min="0" step="1000" value="${d.biayaPromosi}" oninput="onFieldChange()" />
-              </div>
-            </div>
-            <div class="field" style="margin-bottom:0;">
-              <label for="f_opsAlloc">Porsi biaya tempat / alat</label>
-              <div class="input-wrap">
-                <span class="prefix">Rp</span>
-                <input type="number" id="f_opsAlloc" class="num" min="0" step="1000" value="${d.opsAlloc}" oninput="onFieldChange()" />
+                <input type="number" id="f_biayaPenjualan" class="num" min="0" step="1000" value="${d.biayaPenjualan}" oninput="onFieldChange()" />
               </div>
             </div>
           </div>
         </div>
 
         <div class="sub-box" style="margin-bottom:0;">
-          <div class="sub-box-title">Cek Uang Tunai di Tangan & Simulasi Modal Naik</div>
-          <div class="sub-box-desc">Biar jelas kenapa untung di hitungan bisa beda sama uang tunai yang lagi dipegang.</div>
+          <div class="sub-box-title">Stok Belum Terjual, Piutang Tempo, & Simulasi Kenaikan</div>
+          <div class="sub-box-desc">Stok yang belum terjual bukan beban penjualan periode ini, tetapi memengaruhi estimasi arus kas.</div>
 
           <div class="grid-2" style="margin-bottom:10px;">
             <div class="field" style="margin-bottom:0;">
-              <label for="f_piutangTempo">Jualan yang masih ngutang / tempo</label>
-              <span class="field-sub">Sudah laku tapi uangnya belum masuk</span>
+              <label for="f_stokBelumTerjualModal">Nilai modal stok belum terjual</label>
+              <span class="field-sub">Persediaan barang yang masih tersimpan (belum laku)</span>
+              <div class="input-wrap">
+                <span class="prefix">Rp</span>
+                <input type="number" id="f_stokBelumTerjualModal" class="num" min="0" step="1000" value="${d.stokBelumTerjualModal}" oninput="onFieldChange()" />
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="f_piutangTempo">Penjualan tempo / belum tertagih</label>
+              <span class="field-sub">Sudah terjual tetapi uangnya belum masuk kas</span>
               <div class="input-wrap">
                 <span class="prefix">Rp</span>
                 <input type="number" id="f_piutangTempo" class="num" min="0" step="1000" value="${d.piutangTempo}" oninput="onFieldChange()" />
               </div>
             </div>
-            <div class="field" style="margin-bottom:0;">
-              <label for="f_stokBelumLakuModal">Modal stok yang belum laku</label>
-              <span class="field-sub">Uang sudah keluar beli stok tapi belum terjual</span>
-              <div class="input-wrap">
-                <span class="prefix">Rp</span>
-                <input type="number" id="f_stokBelumLakuModal" class="num" min="0" step="1000" value="${d.stokBelumLakuModal}" oninput="onFieldChange()" />
-              </div>
-            </div>
           </div>
 
           <div class="field" style="margin-bottom:0;">
-            <label for="f_kenaikanBahanPct">Kalau modal barang naik (%)</label>
+            <label for="f_kenaikanBahanPct">Simulasi kenaikan HPP produk terjual (%)</label>
             <div class="input-wrap">
               <input type="number" id="f_kenaikanBahanPct" class="num with-suffix" min="0" max="300" step="1" value="${d.kenaikanBahanPct}" oninput="onFieldChange()" />
               <span class="suffix">%</span>
@@ -1698,92 +1843,108 @@
       const hikePct = numVal(d.kenaikanBahanPct);
 
       let omzet = 0;
-      let modalAwal = 0;
+      let hppTerjualAwal = 0;
       let totalQty = 0;
       items.forEach((it) => {
         const q = numVal(it.qty);
         omzet += q * numVal(it.price);
-        modalAwal += q * numVal(it.costPerUnit);
+        hppTerjualAwal += q * numVal(it.hppPerUnit);
         totalQty += q;
       });
 
-      const komisi = numVal(d.komisiSaluran);
-      const ongkir = numVal(d.ongkirPenjual);
-      const promo = numVal(d.biayaPromosi);
-      const ops = numVal(d.opsAlloc);
+      const hppTerjual = hppTerjualAwal * (1 + hikePct / 100);
+      const biayaOps = numVal(d.biayaOperasional);
+      const biayaJual = numVal(d.biayaPenjualan);
+      const stokBelumTerjual = numVal(d.stokBelumTerjualModal);
       const piutang = numVal(d.piutangTempo);
-      const stokMengendap = numVal(d.stokBelumLakuModal);
 
-      const modalSimulasi = modalAwal * (1 + hikePct / 100);
-      const labaKotorOperasional = omzet - modalSimulasi;
-      const totalBiayaLain = komisi + ongkir + promo + ops;
-      const labaBersih = labaKotorOperasional - totalBiayaLain;
+      // Laba kotor = Omzet - HPP produk terjual
+      const labaKotor = omzet - hppTerjual;
+      // Laba usaha = Laba kotor - Biaya operasional - Biaya penjualan
+      const labaUsaha = labaKotor - biayaOps - biayaJual;
 
-      const arusKasNyata = (omzet - piutang) - (modalSimulasi + totalBiayaLain + stokMengendap);
+      // Estimasi arus kas: kas masuk (omzet - piutang belum tertagih) dikurangi kas keluar (hpp terjual + biaya ops + biaya jual + belanja stok belum terjual)
+      const estimasiArusKas = (omzet - piutang) - (hppTerjual + biayaOps + biayaJual + stokBelumTerjual);
 
-      const isLoss = labaBersih < 0;
-      const statusLabel = omzet === 0 ? "Isi dulu jualannya" : (labaBersih > 0 ? "Untung Bersih" : (labaBersih === 0 ? "Balik Modal" : "Rugi Bersih"));
+      const isLoss = labaUsaha < 0;
+      const statusLabel = omzet === 0
+        ? "Isi data jualan"
+        : (labaUsaha > 0 ? "Keuntungan Usaha Positif" : (labaUsaha === 0 ? "Impas Usaha" : "Rugi Usaha"));
 
       return {
-        heading: "Hasil Untung Rugi & Uang Kas",
+        heading: "Hasil Untung Rugi & Estimasi Arus Kas",
         pillText: statusLabel,
-        pillClass: isLoss ? "loss" : (totalBiayaLain === 0 && omzet > 0 ? "warn" : ""),
+        pillClass: isLoss ? "loss" : "",
         heroBox: {
-          label: "Untung Bersih (Setelah Semua Biaya Kepotong)",
-          amount: fmt(labaBersih),
-          sub: totalBiayaLain > 0
-            ? `Uang jualan ${fmt(omzet)} − modal ${fmt(modalSimulasi)} − biaya lain ${fmt(totalBiayaLain)}.`
-            : `Uang jualan ${fmt(omzet)} − modal ${fmt(modalSimulasi)} = untung kotor ${fmt(labaKotorOperasional)} (belum ada biaya lain yang diisikan).`
+          label: "Keuntungan usaha • Laba usaha",
+          amount: fmt(labaUsaha),
+          sub: `Uang hasil penjualan (omzet) ${fmt(omzet)} − HPP terjual ${fmt(hppTerjual)} = keuntungan kotor ${fmt(labaKotor)}, lalu dikurangi biaya operasional ${fmt(biayaOps)} & biaya penjualan ${fmt(biayaJual)}.`
         },
         rows: [
           {
-            label: `Total uang jualan (${totalQty} laku)`,
-            desc: `Dari ${items.length} baris catatan jualan`,
+            label: `Uang hasil penjualan (${totalQty} terjual)`,
+            acc: "Omzet",
+            desc: `Dari ${items.length} baris catatan penjualan`,
             val: fmt(omzet),
             hi: false
           },
           {
-            label: hikePct > 0 ? `Modal barang laku (simulasi +${hikePct}%)` : "Modal barang/jasa yang laku",
-            desc: hikePct > 0 ? `Dari modal awal ${fmt(modalAwal)}` : "Modal pokok yang sudah terjual",
-            val: fmt(modalSimulasi),
+            label: hikePct > 0 ? `HPP produk terjual (+${hikePct}%)` : "HPP produk terjual",
+            acc: "Harga Pokok Penjualan",
+            desc: hikePct > 0 ? `Dari HPP awal ${fmt(hppTerjualAwal)}` : "Modal pokok khusus unit yang terjual",
+            val: fmt(hppTerjual),
             hi: false
           },
           {
-            label: "Untung kotor",
-            desc: "Uang jualan dikurangi modal pokok (sebelum biaya lain)",
-            val: fmt(labaKotorOperasional),
+            label: "Keuntungan kotor",
+            acc: "Laba kotor",
+            desc: "Uang hasil penjualan dikurangi HPP produk terjual",
+            val: fmt(labaKotor),
             hi: true
           },
           {
-            label: "Total potongan & biaya lain",
-            desc: `Potongan ${fmt(komisi)} + ongkir ${fmt(ongkir)} + promo/admin ${fmt(promo)} + tempat/alat ${fmt(ops)}`,
-            val: fmt(totalBiayaLain),
+            label: "Biaya operasional & biaya penjualan",
+            acc: "Beban operasional + beban penjualan",
+            desc: `Operasional ${fmt(biayaOps)} + penjualan ${fmt(biayaJual)}`,
+            val: fmt(biayaOps + biayaJual),
             hi: false,
-            warn: totalBiayaLain > 0
+            warn: (biayaOps + biayaJual) > 0
           },
           {
-            label: "Perkiraan uang tunai bersih di tangan",
-            desc: (piutang > 0 || stokMengendap > 0)
-              ? `Setelah dipotong yang masih ngutang ${fmt(piutang)} & stok belum laku ${fmt(stokMengendap)}`
-              : "Sama kayak untung bersih karena belum ada ngutang/stok nyangkut",
-            val: fmt(arusKasNyata),
+            label: "Keuntungan usaha",
+            acc: "Laba usaha",
+            desc: "Keuntungan kotor dikurangi biaya operasional & biaya penjualan",
+            val: fmt(labaUsaha),
             hi: true,
-            warn: arusKasNyata < 0
+            warn: labaUsaha < 0
+          },
+          {
+            label: "Modal stok belum terjual (persediaan)",
+            acc: "Persediaan / stok tersimpan",
+            desc: "Belum terjual sehingga belum menjadi HPP terjual, tapi mengikat kas",
+            val: fmt(stokBelumTerjual),
+            hi: false
+          },
+          {
+            label: "Uang masuk dan keluar",
+            acc: "Estimasi arus kas",
+            desc: `Memperhitungkan piutang tempo ${fmt(piutang)} dan stok belum terjual ${fmt(stokBelumTerjual)}`,
+            val: fmt(estimasiArusKas),
+            hi: true,
+            warn: estimasiArusKas < 0
           }
         ],
-        explanation: totalBiayaLain > 0
-          ? `<strong>Artinya gampang gini:</strong> Untung kotornya ${fmt(labaKotorOperasional)}, terus dipotong biaya lain ${fmt(totalBiayaLain)} jadi <strong>untung bersih ${fmt(labaBersih)}</strong>. ${arusKasNyata !== labaBersih ? `Cuma uang tunai yang beneran masuk/tersisa sekarang <strong>${fmt(arusKasNyata)}</strong> karena masih ada yang ngutang (${fmt(piutang)}) atau modal nyangkut di stok (${fmt(stokMengendap)}).` : ""}`
-          : `<strong>Artinya gampang gini:</strong> Uang jualan ${fmt(omzet)} dikurangi modal ${fmt(modalSimulasi)} ketemunya untung kotor ${fmt(labaKotorOperasional)}. Angka ini masih bisa berkurang kalau ada potongan aplikasi, ongkir yang kamu bayar, atau biaya promo yang belum dimasukkan.`
+        explanation: `<strong>Kenapa estimasi arus kas bisa beda dari keuntungan usaha?</strong> Keuntungan usaha (<strong>${fmt(labaUsaha)}</strong>) mengukur kinerja jualan setelah HPP terjual, biaya operasional, dan biaya penjualan. Sedangkan <strong>estimasi arus kas (${fmt(estimasiArusKas)})</strong> mencerminkan uang yang benar-benar masuk/keluar—jika ada penjualan tempo (<strong>${fmt(piutang)}</strong>) atau modal tertahan di stok belum terjual (<strong>${fmt(stokBelumTerjual)}</strong>), uang kas di tangan bisa lebih kecil dari keuntungan usaha.`
       };
     }
 
-    /* ---------------- MENU 4: TARGET TABUNGAN USAHA ---------------- */
+    /* ---------------- MENU 4: KALKULATOR TARGET TABUNGAN ---------------- */
     function renderTabunganInputs(d) {
       return `
         <div class="grid-2">
           <div class="field">
-            <label for="f_targetDana">Mau ngumpulin uang berapa?</label>
-            <span class="field-sub">Misal: beli alat, tambah stok, atau jaga-jaga usaha</span>
+            <label for="f_targetDana">Target tabungan usaha</label>
+            <span class="field-sub">Total dana yang ingin dikumpulkan</span>
             <div class="input-wrap">
               <span class="prefix">Rp</span>
               <input type="number" id="f_targetDana" class="num" min="0" step="50000" value="${d.targetDana}" oninput="onFieldChange()" />
@@ -1791,74 +1952,152 @@
           </div>
 
           <div class="field">
-            <label for="f_setoranRutin">Sanggup nyisihin berapa?</label>
-            <span class="field-sub">Ambil dari untung bersih biar modal muter tetap aman</span>
+            <label for="f_saldoAwal">Saldo tabungan awal</label>
+            <span class="field-sub">Dana yang sudah dimiliki saat ini (isi 0 jika belum ada)</span>
+            <div class="input-wrap">
+              <span class="prefix">Rp</span>
+              <input type="number" id="f_saldoAwal" class="num" min="0" step="50000" value="${d.saldoAwal}" oninput="onFieldChange()" />
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:0;">
+          <div class="field" style="margin-bottom:0;">
+            <label for="f_setoranRutin">Setoran rutin</label>
+            <span class="field-sub">Nominal yang disisihkan tiap periode</span>
             <div class="input-wrap">
               <span class="prefix">Rp</span>
               <input type="number" id="f_setoranRutin" class="num" min="0" step="10000" value="${d.setoranRutin}" oninput="onFieldChange()" />
             </div>
           </div>
-        </div>
 
-        <div class="field" style="margin-bottom:0;">
-          <label for="f_periode">Nyisihinnya tiap kapan?</label>
-          <select id="f_periode" onchange="onFieldChange()">
-            <option value="hari" ${d.periode === "hari" ? "selected" : ""}>Tiap Hari</option>
-            <option value="minggu" ${d.periode === "minggu" ? "selected" : ""}>Tiap Minggu</option>
-            <option value="bulan" ${d.periode === "bulan" ? "selected" : ""}>Tiap Bulan</option>
-          </select>
+          <div class="field" style="margin-bottom:0;">
+            <label for="f_periode">Frekuensi setoran</label>
+            <span class="field-sub">Harian, mingguan, atau bulanan</span>
+            <select id="f_periode" onchange="onFieldChange()">
+              <option value="hari" ${d.periode === "hari" ? "selected" : ""}>Harian (Tiap Hari)</option>
+              <option value="minggu" ${d.periode === "minggu" ? "selected" : ""}>Mingguan (Tiap Minggu)</option>
+              <option value="bulan" ${d.periode === "bulan" ? "selected" : ""}>Bulanan (Tiap Bulan)</option>
+            </select>
+          </div>
         </div>
       `;
     }
 
     function computeTabungan(d) {
       const target = numVal(d.targetDana);
+      const saldoAwal = numVal(d.saldoAwal);
       const setor = numVal(d.setoranRutin);
       const periode = d.periode || "minggu";
       const labelPeriode = periode === "hari" ? "hari" : (periode === "bulan" ? "bulan" : "minggu");
+      const labelFrekuensi = periode === "hari" ? "Harian" : (periode === "bulan" ? "Bulanan" : "Mingguan");
 
-      if (target <= 0 || setor <= 0) {
+      const kekurangan = Math.max(0, target - saldoAwal);
+
+      if (target <= 0) {
         return {
-          heading: "Perkiraan Waktu Tercapai",
-          pillText: "Isi target & setoran",
+          heading: "Estimasi Pencapaian Target Tabungan",
+          pillText: "Isi target dana",
           pillClass: "",
-          empty: "Isi target uang yang mau dikumpulin dan kemampuan nyisihinnya biar kelihatan kira-kira butuh berapa lama."
+          empty: "Isi target tabungan usaha, saldo tabungan awal, dan setoran rutin untuk melihat kekurangannya serta estimasi waktu tercapai."
         };
       }
 
-      const jumlahPeriode = Math.ceil(target / setor);
-      const perkiraan4Periode = setor * 4;
+      if (kekurangan === 0) {
+        return {
+          heading: "Estimasi Pencapaian Target Tabungan",
+          pillText: "Target Tercapai",
+          pillClass: "",
+          heroBox: {
+            label: "Kekurangan Menuju Target",
+            amount: "Rp 0",
+            sub: `Saldo tabungan awal ${fmt(saldoAwal)} sudah memenuhi atau melampaui target ${fmt(target)}.`
+          },
+          rows: [
+            {
+              label: "Target tabungan usaha",
+              acc: "Target dana",
+              desc: "Sasaran tabungan yang ditetapkan",
+              val: fmt(target),
+              hi: false
+            },
+            {
+              label: "Saldo tabungan awal",
+              acc: "Dana awal tersedia",
+              desc: "Sudah diperhitungkan mengurangi target",
+              val: fmt(saldoAwal),
+              hi: true
+            }
+          ],
+          explanation: "<strong>Hasil:</strong> Kekurangan menuju target sudah <strong>Rp 0</strong> karena saldo tabungan awal sudah mencukupi target."
+        };
+      }
+
+      if (setor <= 0) {
+        return {
+          heading: "Estimasi Pencapaian Target Tabungan",
+          pillText: `Kurang ${fmt(kekurangan)}`,
+          pillClass: "warn",
+          heroBox: {
+            label: "Kekurangan Menuju Target",
+            amount: fmt(kekurangan),
+            sub: `Target ${fmt(target)} − saldo tabungan awal ${fmt(saldoAwal)}. Isi setoran rutin untuk menghitung estimasi waktu.`
+          },
+          rows: [
+            {
+              label: "Kekurangan menuju target",
+              acc: "Sisa kebutuhan dana",
+              desc: `Target ${fmt(target)} dikurangi saldo awal ${fmt(saldoAwal)}`,
+              val: fmt(kekurangan),
+              hi: true
+            }
+          ],
+          explanation: `<strong>Hasil:</strong> Masih ada kekurangan <strong>${fmt(kekurangan)}</strong>. Masukkan nominal setoran ${labelFrekuensi.toLowerCase()} agar estimasi waktu tercapai bisa dihitung.`
+        };
+      }
+
+      const jumlahPeriode = Math.ceil(kekurangan / setor);
 
       return {
-        heading: "Perkiraan Waktu Tercapai",
-        pillText: `${jumlahPeriode} ${labelPeriode}`,
+        heading: "Estimasi Pencapaian Target Tabungan",
+        pillText: `± ${jumlahPeriode} ${labelPeriode}`,
         pillClass: "",
         heroBox: {
-          label: `Kira-Kira Tercapai dalam ${jumlahPeriode} ${labelPeriode}`,
+          label: "Estimasi Waktu Mencapai Target",
           amount: `${jumlahPeriode} ${labelPeriode}`,
-          sub: `Kalau nyisihin ${fmt(setor)} tiap ${labelPeriode}, target ${fmt(target)} bisa kekumpul sekitar ${jumlahPeriode} ${labelPeriode}.`
+          sub: `Dari kekurangan ${fmt(kekurangan)} (target ${fmt(target)} − saldo awal ${fmt(saldoAwal)}) dengan setoran ${labelFrekuensi.toLowerCase()} ${fmt(setor)}.`
         },
         rows: [
           {
-            label: "Target dana usaha",
-            desc: "Jumlah uang yang mau dikumpulin",
+            label: "Target tabungan usaha",
+            acc: "Target dana",
+            desc: "Total dana yang dituju",
             val: fmt(target),
             hi: false
           },
           {
-            label: `Sisihan rutin tiap ${labelPeriode}`,
-            desc: "Pilih angka yang enteng dan konsisten",
-            val: fmt(setor),
+            label: "Saldo tabungan awal",
+            acc: "Saldo awal",
+            desc: "Dana yang sudah ada sebelum menabung rutin",
+            val: fmt(saldoAwal),
+            hi: false
+          },
+          {
+            label: "Kekurangan menuju target",
+            acc: "Selisih target & saldo awal",
+            desc: "Jumlah yang perlu dikejar lewat setoran rutin",
+            val: fmt(kekurangan),
             hi: true
           },
           {
-            label: `Setelah 4 ${labelPeriode} terkumpul`,
-            desc: "Gambaran awal kalau jalan terus",
-            val: fmt(perkiraan4Periode),
+            label: `Setoran ${labelFrekuensi.toLowerCase()}`,
+            acc: `Cicilan tabungan per ${labelPeriode}`,
+            desc: `Perkiraan selesai dalam ${jumlahPeriode} ${labelPeriode} (${fmt(setor)} / ${labelPeriode})`,
+            val: fmt(setor),
             hi: false
           }
         ],
-        explanation: `<strong>Artinya gampang gini:</strong> Waktu harga-harga naik turun, punya uang cadangan usaha dari nyisihin kecil-kecil bikin napas usaha lebih panjang.`
+        explanation: `<strong>Perhitungan:</strong> Saldo awal <strong>${fmt(saldoAwal)}</strong> mengurangi target <strong>${fmt(target)}</strong> sehingga kekurangan menuju target menjadi <strong>${fmt(kekurangan)}</strong>. Dengan setoran ${labelFrekuensi.toLowerCase()} <strong>${fmt(setor)}</strong>, target diperkirakan tercapai dalam <strong>${jumlahPeriode} ${labelPeriode}</strong>.`
       };
     }
 
@@ -1868,9 +2107,11 @@
 
       if (m === "modal") {
         return {
-          badge: isJasa ? "Menu 1 • Hitung Biaya Jasa" : "Menu 1 • Hitung Modal",
+          badge: isJasa ? "Menu 1 • Hitung Biaya Jasa" : "Menu 1 • Hitung Modal Jualan",
           title: isJasa ? "Hitung Biaya Jasa" : "Hitung Modal Jualan",
-          helper: "Isi angka yang kamu tahu saja. Nggak ada? Isi 0 saja.",
+          helper: isJasa
+            ? "Hitung biaya pengerjaan jasa per batch, biaya pokok per pesanan layak jual, dan simulasi kenaikan bahan."
+            : "Pisahkan biaya bahan baku, kemasan, tenaga kerja, dan overhead produksi agar HPP per unit dan simulasi kenaikan bahan akurat.",
           renderInputs: renderModalInputs,
           compute: computeModal
         };
@@ -1878,25 +2119,25 @@
       if (m === "harga") {
         return {
           badge: "Menu 2 • Hitung Harga Jual",
-          title: "Hitung Harga Jual & Balik Modal",
-          helper: "Biar tahu harga jual yang aman saat bahan naik dan minimal harus laku berapa.",
+          title: "Hitung Harga Jual Produk",
+          helper: "Pilih metode markup atau margin, masukkan biaya saluran penjualan, lalu lihat laba per unit dan titik impas.",
           renderInputs: renderHargaInputs,
           compute: computeHarga
         };
       }
       if (m === "untung") {
         return {
-          badge: "Menu 3 • Untung Rugi & Uang Kas",
-          title: "Untung Rugi & Uang Kas",
-          helper: "Lihat untung kotor, untung bersih, dan perkiraan uang tunai di tangan.",
+          badge: "Menu 3 • Untung Rugi",
+          title: "Untung Rugi & Estimasi Arus Kas",
+          helper: "Pisahkan uang hasil penjualan (omzet) dan HPP terjual, bedakan keuntungan kotor dan keuntungan usaha, serta cek estimasi arus kas.",
           renderInputs: renderUntungInputs,
           compute: computeUntung
         };
       }
       return {
-        badge: "Menu 4 • Target Tabungan Usaha",
-        title: "Target Tabungan Usaha",
-        helper: "Hitung kira-kira butuh berapa lama ngumpulin dana usaha.",
+        badge: "Menu 4 • Target Tabungan",
+        title: "Kalkulator Target Tabungan",
+        helper: "Perhitungkan saldo tabungan awal, lihat kekurangan menuju target, dan estimasi waktu tercapai.",
         renderInputs: renderTabunganInputs,
         compute: computeTabungan
       };
@@ -1934,6 +2175,7 @@
           <div class="data-row ${r.hi ? "highlight" : ""} ${r.warn ? "soft-warn" : ""}">
             <div>
               <div class="row-title">${r.label}</div>
+              ${r.acc ? `<div class="row-acc-note">${r.acc}</div>` : ""}
               <div class="row-desc">${r.desc}</div>
             </div>
             <div class="row-val num">${r.val}</div>
@@ -1956,7 +2198,7 @@
       });
 
       document.getElementById("bizModeBadge").textContent = isJasa ? "Mode: Produk Jasa" : "Mode: Produk Barang";
-      document.getElementById("menu1Label").textContent = isJasa ? "Hitung Biaya Jasa" : "Hitung Modal";
+      document.getElementById("menu1Label").textContent = isJasa ? "Hitung Biaya Jasa" : "Hitung Modal Jualan";
 
       const cfg = getActiveConfig();
       const d = currentMenuData();
@@ -1976,10 +2218,10 @@
       const out = cfg.compute(d);
 
       const lines = [
-        "KALKULATOR UMKM (@dongkrakdigital)",
+        "KALKULATOR CERDAS UMKM v1.1 (@dongkrakdigital)",
         "Jenis Usaha: " + (state.bizType === "jasa" ? "Produk Jasa" : "Produk Barang"),
         "Bagian: " + cfg.title,
-        "Hasil: " + out.pillText
+        "Status: " + out.pillText
       ];
 
       if (out.heroBox) {
@@ -1989,7 +2231,7 @@
       if (out.rows) {
         lines.push("--- Rincian ---");
         out.rows.forEach((r) => {
-          lines.push(`• ${r.label}: ${r.val}`);
+          lines.push(`• ${r.label}${r.acc ? " (" + r.acc + ")" : ""}: ${r.val}`);
         });
       }
 
@@ -2028,7 +2270,7 @@
     function exportBackup() {
       try {
         const payload = {
-          app: "KALKULATOR UMKM (@dongkrakdigital)",
+          app: "KALKULATOR CERDAS UMKM v1.1 (@dongkrakdigital)",
           exportedAt: new Date().toISOString(),
           data: state
         };
@@ -2042,7 +2284,7 @@
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
-        showBackupToast("File cadangan (.json) sudah tersimpan.");
+        showBackupToast("File cadangan sudah tersimpan.");
       } catch (_) {
         showBackupToast("Belum bisa nyimpan file cadangan, coba lagi ya.");
       }
@@ -2081,9 +2323,9 @@
           state = base;
           saveState();
           renderAll();
-          showBackupToast("Data lama sudah balik lagi dari file cadangan.");
+          showBackupToast("Data lama sudah dipulihkan dari file cadangan.");
         } catch (_) {
-          showBackupToast("Filenya rusak atau formatnya nggak cocok.");
+          showBackupToast("File cadangan tidak dapat dibaca.");
         }
       };
       reader.readAsText(file);
@@ -2093,3 +2335,4 @@
   </script>
 </body>
 </html>
+HTML
